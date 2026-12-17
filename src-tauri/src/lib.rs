@@ -19,7 +19,7 @@ pub fn run() {
         Migration {
             version: 1,
             description: "create_initial_tables",
-            sql: include_str!("../../drizzle/20261214191916_puzzling_naoko/migration.sql"),
+            sql: include_str!("../../drizzle/20261214202809_late_skrulls/migration.sql"),
             kind: MigrationKind::Up,
         },
     ];
