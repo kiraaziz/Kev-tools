@@ -1,9 +1,10 @@
-import Logo from "./Logo";
+import Logo from "../global/Logo";
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Cancel01Icon, ChevronDown, Copy01Icon, Menu, Minus, Square } from '@hugeicons/core-free-icons'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { useEffect, useState } from "react";
 import { Button } from "../ui/button";
+import WorkspaceDropdown from "../workspace/WorkspaceDropdown";
 
 export default function TopBar() {
 
@@ -24,10 +25,12 @@ export default function TopBar() {
                     <Button size="icon" variant="ghost">
                         <HugeiconsIcon icon={Menu} size={16} className="text-foreground/60" />
                     </Button>
-                    <Button size="default" variant="ghost" className="text-foreground/60">
-                        Workspace
-                        <HugeiconsIcon icon={ChevronDown} size={16} className="text-foreground/60" />
-                    </Button>
+                    <WorkspaceDropdown>
+                        <Button size="default" variant="ghost" className="text-foreground/60">
+                            Workspace
+                            <HugeiconsIcon icon={ChevronDown} size={16} className="text-foreground/60" />
+                        </Button>
+                    </WorkspaceDropdown>
                 </div>
                 <div data-tauri-drag-region className="flex-1 flex items-center justify-center h-full">
                     <Logo />
