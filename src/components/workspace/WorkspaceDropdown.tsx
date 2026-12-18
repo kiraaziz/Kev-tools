@@ -1,4 +1,4 @@
-import { ReactNode, useState, useTransition } from "react"
+import { useEffect, useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -12,15 +12,18 @@ import {
 import { Input } from "@/components/ui/input"
 import { useCreateWorkspace } from "@/hooks/data/Workspace"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { CheckIcon, LoaderCircleIcon, Plus, Settings01Icon, XIcon } from "@hugeicons/core-free-icons"
+import { CheckIcon, ChevronDown, LoaderCircleIcon, Plus, Settings01Icon, XIcon } from "@hugeicons/core-free-icons"
 import { useWorkspace } from "@/store/workspaceState"
 import Loader from "../global/Loader"
 import { useEffectOnce } from 'react-use'
+import { useNavigate } from "@tanstack/react-router"
 
-export default function WorkspaceDropdown({ children }: { children: ReactNode }) {
+export default function WorkspaceDropdown() {
 
+
+    const navigation = useNavigate()
     const [pending, startTransition] = useTransition()
-    const { reloadWorkspace, workspace, loadingWorkspace } = useWorkspace()
+    const { reloadWorkspace, workspace, loadingWorkspace, activeWorkspace } = useWorkspace()
     const [openCreate, setOpenCreate] = useState(false)
     const [newWorkspaceName, setNewWorkspaceName] = useState("Untitled workspace")
 
@@ -34,12 +37,15 @@ export default function WorkspaceDropdown({ children }: { children: ReactNode })
             while (existingNames.includes(name)) {
                 name = `${newWorkspaceName} ${count}`
                 count++
-            }
+            }   
 
-            await useCreateWorkspace(name)
+            const createdWorkspace = await useCreateWorkspace(name)
             await reloadWorkspace()
-            setNewWorkspaceName("Untitled workspace")
             setOpenCreate(false)
+
+            if (createdWorkspace) {
+                navigation({ to: "/space/$spaceId", params: { spaceId: createdWorkspace.id.toString() } })
+            }
         })
     }
 
@@ -48,6 +54,10 @@ export default function WorkspaceDropdown({ children }: { children: ReactNode })
             await reloadWorkspace()
         })
     })
+
+    useEffect(() => {
+        setNewWorkspaceName("Untitled workspace")
+    }, [openCreate])
 
     if (openCreate) {
         return (
@@ -80,7 +90,10 @@ export default function WorkspaceDropdown({ children }: { children: ReactNode })
     return (
         <DropdownMenu>
             <DropdownMenuTrigger className="w-50 flex items-center justify-start">
-                {children}
+                <Button size="default" variant="ghost" className="text-foreground/60">
+                    {activeWorkspace ? activeWorkspace.name : "Workspace"}
+                    <HugeiconsIcon icon={ChevronDown} size={16} className="text-foreground/60" />
+                </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="mt-2">
                 <DropdownMenuGroup>
@@ -89,7 +102,7 @@ export default function WorkspaceDropdown({ children }: { children: ReactNode })
                     </div>
                         : <>
                             {workspace.map((w) => (
-                                <DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => navigation({ to: "/space/$spaceId", params: { spaceId: w.id.toString() } })}>
                                     {w.name}
                                 </DropdownMenuItem>
                             ))}

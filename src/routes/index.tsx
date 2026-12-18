@@ -1,4 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router"
+import Loader from "@/components/global/Loader"
+import { useWorkspace } from "@/store/workspaceState"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
+import { useEffect } from "react"
 
 export const Route = createFileRoute('/')({
     component: RouteComponent,
@@ -6,9 +9,17 @@ export const Route = createFileRoute('/')({
 
 function RouteComponent() {
 
-    return (
-        <div className=''>
+    const navigation = useNavigate()
+    const { workspace } = useWorkspace()
 
-        </div>
-    )
+    useEffect(() => {
+        if(workspace.length > 0) {
+            navigation({to: "/space/$spaceId", params: {spaceId: workspace[0].id.toString()}})
+        }
+    }, [workspace.length])
+
+
+    return <div className="flex items-center justify-center h-full w-full">
+        <Loader className="w-15!"/>
+    </div>
 }

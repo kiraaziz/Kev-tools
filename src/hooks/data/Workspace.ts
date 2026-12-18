@@ -25,6 +25,20 @@ export const useGetWorkspace = async (id: number) => {
         return await db.query.space.findFirst({
             where: {
                 id: id
+            },
+            with: {
+                collection: {
+                    with: {
+                        document: {
+                            orderBy: {
+                                timestamp: "desc"
+                            }
+                        },
+                    },
+                    orderBy: {
+                        timestamp: "desc"
+                    }
+                }
             }
         })
     } catch (error) {
@@ -36,7 +50,7 @@ export const useCreateWorkspace = async (name: string) => {
     try {
         const result = await db.insert(space).values({ name }).returning()
         toast.success("Workspace created")
-        return result
+        return result[0]
     } catch (error) {
         toast.error("Failed to create workspace")
     }
@@ -46,7 +60,7 @@ export const useUpdateWorkspace = async (id: number, name: string) => {
     try {
         const result = await db.update(space).set({ name }).where(eq(space.id, id)).returning()
         toast.success("Workspace updated")
-        return result
+        return result[0]
     } catch (error) {
         toast.error("Failed to update workspace")
     }
@@ -54,9 +68,8 @@ export const useUpdateWorkspace = async (id: number, name: string) => {
 
 export const useDeleteWorkspace = async (id: number) => {
     try {
-        const result = await db.delete(space).where(eq(space.id, id)).returning()
+        await db.delete(space).where(eq(space.id, id)).returning()
         toast.success("Workspace deleted")
-        return result
     } catch (error) {
         toast.error("Failed to delete workspace")
     }
