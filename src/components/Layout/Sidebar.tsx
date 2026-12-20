@@ -1,6 +1,7 @@
 import { useEffect, useTransition } from "react";
 import Loader from "../global/Loader";
 import { workspaceState } from "@/store/workspaceState";
+import CollectionList from "../workspace/CollectionList";
 
 export default function Sidebar() {
 
@@ -17,7 +18,7 @@ export default function Sidebar() {
         <>
             {pending ? <div className='h-full w-full flex items-center justify-center'>
                 <Loader />
-            </div> : null}
+            </div> : <CollectionList />}
         </>
     )
 }

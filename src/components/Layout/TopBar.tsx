@@ -1,12 +1,15 @@
 import Logo from "../global/Logo"
 import { HugeiconsIcon } from '@hugeicons/react'
-import { Cancel01Icon, Copy01Icon, Menu, Minus, Square } from '@hugeicons/core-free-icons'
+import { Cancel01Icon, Copy01Icon, Minus, PanelLeftIcon, PanelLeftOpenIcon, Square } from '@hugeicons/core-free-icons'
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { useEffect, useState } from "react"
 import { Button } from "../ui/button"
 import WorkspaceDropdown from "../workspace/WorkspaceDropdown"
+import { configsState } from "@/store/configsState"
 
 export default function TopBar() {
+
+    const { openSideBar, setOpenSideBar } = configsState()
 
     const appWindow = getCurrentWindow()
     const [isMaximized, setIsMaximized] = useState(false)
@@ -22,8 +25,8 @@ export default function TopBar() {
         <div className="titlebar w-full grid select-none border-b">
             <div className="flex items-center justify-between">
                 <div className="px-1 flex items-center justify-center gap-1">
-                    <Button size="icon" variant="ghost">
-                        <HugeiconsIcon icon={Menu} size={16} className="text-foreground/60" />
+                    <Button onClick={() => setOpenSideBar(!openSideBar)} size="icon" variant="ghost">
+                        <HugeiconsIcon icon={!openSideBar ? PanelLeftIcon : PanelLeftOpenIcon} size={16} className="text-foreground/60" />
                     </Button>
                     <WorkspaceDropdown />
                 </div>

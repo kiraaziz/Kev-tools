@@ -21,6 +21,10 @@ export const workspaceState = create<{
         set({ loadingWorkspace: true })
         const workspace = await listWorkspace()
 
+        if(!get().selectedWorkspaceId && workspace && workspace.length > 0){
+            set({selectedWorkspaceId: workspace[0].id})
+        }
+
         set({
             workspace,
             loadingWorkspace: false

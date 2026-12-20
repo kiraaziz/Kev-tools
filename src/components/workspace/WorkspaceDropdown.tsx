@@ -16,6 +16,7 @@ import Loader from "../global/Loader"
 import { useNavigate } from "@tanstack/react-router"
 import useWorkspace from "@/hooks/useWorkspace"
 import { workspaceState } from "@/store/workspaceState"
+import { cn } from "cn"
 
 export default function WorkspaceDropdown() {
 
@@ -23,6 +24,7 @@ export default function WorkspaceDropdown() {
         workspace,
         loadingWorkspace,
         activeWorkspace,
+        selectedWorkspaceId,
         setSelectedWorkspaceId
     } = workspaceState()
     const {
@@ -82,8 +84,9 @@ export default function WorkspaceDropdown() {
                     </div>
                         : <>
                             {workspace.map((w) => (
-                                <DropdownMenuItem onClick={() => setSelectedWorkspaceId(w.id)}>
+                                <DropdownMenuItem className={cn(selectedWorkspaceId === w.id && "bg-primary/5 text-primary")} onClick={() => setSelectedWorkspaceId(w.id)}>
                                     {w.name}
+                                   <HugeiconsIcon className={cn(selectedWorkspaceId !== w.id && "opacity-0", "ml-auto")} icon={CheckIcon}/>
                                 </DropdownMenuItem>
                             ))}
                         </>}
