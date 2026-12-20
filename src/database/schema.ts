@@ -12,6 +12,7 @@ export const collection = sqliteTable("collection", {
   id: integer({ mode: "number" }).primaryKey({ autoIncrement: true }),
   name: text().notNull(),
   order: integer().default(1),
+  isOpen: integer({ mode: "boolean" }).default(true),
   createdAt: integer({ mode: "timestamp" }).default(sql`(CURRENT_TIMESTAMP)`),
   updatedAt: integer({ mode: "timestamp" }).default(sql`(CURRENT_TIMESTAMP)`),
   spaceId: integer({ mode: "number" })

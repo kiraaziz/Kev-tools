@@ -2,6 +2,7 @@ CREATE TABLE `collection` (
 	`id` integer PRIMARY KEY AUTOINCREMENT,
 	`name` text NOT NULL,
 	`order` integer DEFAULT 1,
+	`isOpen` integer DEFAULT true,
 	`createdAt` integer DEFAULT (CURRENT_TIMESTAMP),
 	`updatedAt` integer DEFAULT (CURRENT_TIMESTAMP),
 	`spaceId` integer

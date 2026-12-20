@@ -1,7 +1,7 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "6886e85f-42d4-4402-a4d6-e1870230f9e9",
+  "id": "8db1c744-0caa-48c0-ad4b-c517c4315c16",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -53,6 +53,16 @@
       "notNull": false,
       "autoincrement": false,
       "default": "1",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "collection",
+      "name": "isOpen",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": "true",
       "generated": null,
       "entityType": "columns"
     },

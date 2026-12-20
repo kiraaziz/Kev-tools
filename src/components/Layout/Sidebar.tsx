@@ -1,7 +1,7 @@
 import { useEffect, useTransition } from "react";
 import Loader from "../global/Loader";
 import { workspaceState } from "@/store/workspaceState";
-import CollectionList from "../workspace/CollectionList";
+import CollectionList from "../Collections/CollectionsList";
 
 export default function Sidebar() {
 

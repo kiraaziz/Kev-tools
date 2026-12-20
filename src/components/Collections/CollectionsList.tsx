@@ -1,44 +1,18 @@
-import { CheckIcon, ChevronRight, EllipsisVerticalIcon, LibrariesIcon, LoaderCircleIcon, Plus, Search, XIcon } from "@hugeicons/core-free-icons"
+import { CheckIcon, EllipsisVerticalIcon, LibrariesIcon, LoaderCircleIcon, Plus, Search, XIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Button } from "../ui/button"
-import { useEffect, useState, useTransition } from "react"
+import { useEffect, useState } from "react"
 import { Input } from "../ui/input"
-import { cn } from "cn"
-import { toast } from "sonner"
 import { workspaceState } from "@/store/workspaceState"
-import { createCollection } from "@/functions/collection"
+import CollectionItem from "./CollectionItem"
+import useCollection from "@/hooks/useCollection"
 
 export default function CollectionList() {
 
-    const [pending, startTransition] = useTransition()
+    const { handelCreateCollection, pending } = useCollection({})
+    const { activeWorkspace } = workspaceState()
     const [collectionName, setCollectionName] = useState("Untitled collection")
     const [openCreateCollection, setOpenCreateCollection] = useState(false)
-    const { activeWorkspace, reloadActiveWorkspace } = workspaceState()
-
-    const handelCreateCollection = () => {
-
-        if (!collectionName) {
-            toast.error("Please enter a name for your workspace")
-            return
-        }
-
-        startTransition(async () => {
-
-            if (!activeWorkspace) return
-            const existingNames = activeWorkspace?.collection.map(item => item.name) || []
-            let name = collectionName
-            let count = 1
-
-            while (existingNames.includes(name)) {
-                name = `${collectionName} - ${count}`
-                count++
-            }
-
-            await createCollection(name, activeWorkspace.id)
-            await reloadActiveWorkspace()
-            setOpenCreateCollection(false)
-        })
-    }
 
     useEffect(() => {
         setCollectionName("Untitled collection")
@@ -66,7 +40,7 @@ export default function CollectionList() {
             {openCreateCollection && <div className="p-2 flex items-center justify-start gap-1">
                 <form onSubmit={(e) => {
                     e.preventDefault()
-                    handelCreateCollection()
+                    handelCreateCollection(collectionName, () => setOpenCreateCollection(false))
                 }} className="flex-1">
                     <Input
                         value={collectionName}
@@ -76,7 +50,7 @@ export default function CollectionList() {
                         className="bg-transparent border-none w-full"
                         autoFocus />
                 </form>
-                <Button onClick={() => handelCreateCollection()} size="icon-xs" variant="ghost">
+                <Button onClick={() => handelCreateCollection(collectionName, () => setOpenCreateCollection(false))} size="icon-xs" variant="ghost">
                     {pending ?
                         <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />
                         : <HugeiconsIcon icon={CheckIcon} />}
@@ -85,11 +59,9 @@ export default function CollectionList() {
                     <HugeiconsIcon icon={XIcon} />
                 </Button>
             </div>}
-            {activeWorkspace?.collection.map((collection, index) => (
-                <div className={cn(index === 0 && "bg-muted", "flex items-center justify-start gap-1text-base p-1 text-foreground/70")}>
-                    <HugeiconsIcon icon={ChevronRight} size={21} />
-                    <p>{collection.name}</p>
-                </div>
+            <div className="pb-1" />
+            {activeWorkspace && activeWorkspace.collection.map((collection) => (
+                <CollectionItem collection={collection} />
             ))}
         </div>
     )
