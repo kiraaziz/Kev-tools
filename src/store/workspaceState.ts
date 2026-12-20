@@ -21,8 +21,8 @@ export const workspaceState = create<{
         set({ loadingWorkspace: true })
         const workspace = await listWorkspace()
 
-        if(!get().selectedWorkspaceId && workspace && workspace.length > 0){
-            set({selectedWorkspaceId: workspace[0].id})
+        if (!get().selectedWorkspaceId && workspace && workspace.length > 0) {
+            set({ selectedWorkspaceId: workspace[0].id })
         }
 
         set({
@@ -43,12 +43,15 @@ export const workspaceState = create<{
     },
     reloadActiveWorkspace: async () => {
 
-        const currentWorkspace = get().activeWorkspace
-        if (!currentWorkspace) return
+        if(!get() || typeof get().selectedWorkspaceId !== "number") return
+        const workspace = await getWorkspaceDetails(get().selectedWorkspaceId as number)
 
-        const workspace = await getWorkspaceDetails(currentWorkspace.id)
         if (workspace) {
             set({ activeWorkspace: workspace })
+        } else {
+            if (get().workspace && get().workspace.length > 0) {
+                set({ selectedWorkspaceId: get().workspace[0].id })
+            }
         }
     }
 }))

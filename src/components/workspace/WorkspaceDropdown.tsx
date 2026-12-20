@@ -84,7 +84,7 @@ export default function WorkspaceDropdown() {
                     </div>
                         : <>
                             {workspace.map((w) => (
-                                <DropdownMenuItem className={cn(selectedWorkspaceId === w.id && "bg-primary/5 text-primary")} onClick={() => setSelectedWorkspaceId(w.id)}>
+                                <DropdownMenuItem className={cn(selectedWorkspaceId === w.id && "bg-primary/5 text-primary" , "truncate")} onClick={() => setSelectedWorkspaceId(w.id)}>
                                     {w.name}
                                    <HugeiconsIcon className={cn(selectedWorkspaceId !== w.id && "opacity-0", "ml-auto")} icon={CheckIcon}/>
                                 </DropdownMenuItem>
@@ -95,11 +95,11 @@ export default function WorkspaceDropdown() {
                 <DropdownMenuGroup>
                     <DropdownMenuLabel>Workspaces</DropdownMenuLabel>
                     <DropdownMenuItem onClick={() => setOpenCreate(true)}>
-                        <HugeiconsIcon icon={Plus} size={20} className="text-primary" />
+                        <HugeiconsIcon icon={Plus} size={20} className="text-foreground/70" />
                         Create Workspace
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigation({ to: "/workspaces" })}>
-                        <HugeiconsIcon icon={Settings01Icon} size={20} className="text-primary" />
+                        <HugeiconsIcon icon={Settings01Icon} size={20} className="text-foreground/70" />
                         Workspace List
                     </DropdownMenuItem>
                 </DropdownMenuGroup>
