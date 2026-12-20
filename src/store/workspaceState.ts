@@ -1,16 +1,16 @@
-import { space } from '@/db/schema'
-import { useGetWorkspace, useListWorkspace } from '@/hooks/data/Workspace'
+import { space } from '@/database/schema'
+import { getWorkspaceDetails, listWorkspace } from '@/functions/workspace'
 import { create } from 'zustand'
 
 export const useWorkspace = create<{
-    workspace: typeof space.$inferSelect[]
     loadingWorkspace: boolean
+    workspace: typeof space.$inferSelect[]
     reloadWorkspace: () => Promise<void>
 
     selectedWorkspaceId: number | null
     setSelectedWorkspaceId: (workspaceId: number) => void
 
-    activeWorkspace: Awaited<ReturnType<typeof useGetWorkspace>> | null
+    activeWorkspace: Awaited<ReturnType<typeof getWorkspaceDetails>> | null
     reloadActiveWorkspace: () => Promise<void>
     setActiveWorkspace: (workspaceId: number) => Promise<void>
 }>((set, get) => ({
@@ -19,7 +19,7 @@ export const useWorkspace = create<{
     workspace: [],
     reloadWorkspace: async () => {
         set({ loadingWorkspace: true })
-        const workspace = await useListWorkspace()
+        const workspace = await listWorkspace()
 
         set({
             workspace,
@@ -32,7 +32,7 @@ export const useWorkspace = create<{
 
     activeWorkspace: null,
     setActiveWorkspace: async (workspaceId: number) => {
-        const workspace = await useGetWorkspace(workspaceId)
+        const workspace = await getWorkspaceDetails(workspaceId)
         if (workspace) {
             set({ activeWorkspace: workspace })
         }
@@ -42,7 +42,7 @@ export const useWorkspace = create<{
         const currentWorkspace = get().activeWorkspace
         if (!currentWorkspace) return
 
-        const workspace = await useGetWorkspace(currentWorkspace.id)
+        const workspace = await getWorkspaceDetails(currentWorkspace.id)
         if (workspace) {
             set({ activeWorkspace: workspace })
         }

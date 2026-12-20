@@ -29,7 +29,7 @@
   },
   "include": [
     "src"
-  ],
+, "db"  ],
   "references": [
     {
       "path": "./tsconfig.node.json"

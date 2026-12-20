@@ -1,9 +1,9 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "d31829ee-9503-4536-a835-0c101476dfef",
+  "id": "6886e85f-42d4-4402-a4d6-e1870230f9e9",
   "prevIds": [
-    "7b26d9ce-3855-42bf-b347-a93e8fe67b42"
+    "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
     {
@@ -12,6 +12,14 @@
     },
     {
       "name": "document",
+      "entityType": "tables"
+    },
+    {
+      "name": "documentContent",
+      "entityType": "tables"
+    },
+    {
+      "name": "openTabs",
       "entityType": "tables"
     },
     {
@@ -32,7 +40,7 @@
       "table": "collection",
       "name": "name",
       "type": "text",
-      "notNull": false,
+      "notNull": true,
       "autoincrement": false,
       "default": null,
       "generated": null,
@@ -40,7 +48,17 @@
     },
     {
       "table": "collection",
-      "name": "date",
+      "name": "order",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": "1",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "collection",
+      "name": "createdAt",
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -50,7 +68,7 @@
     },
     {
       "table": "collection",
-      "name": "timestamp",
+      "name": "updatedAt",
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -80,9 +98,19 @@
     },
     {
       "table": "document",
-      "name": "data",
-      "type": "text",
+      "name": "order",
+      "type": "integer",
       "notNull": false,
+      "autoincrement": false,
+      "default": "1",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "document",
+      "name": "name",
+      "type": "text",
+      "notNull": true,
       "autoincrement": false,
       "default": null,
       "generated": null,
@@ -90,7 +118,17 @@
     },
     {
       "table": "document",
-      "name": "date",
+      "name": "type",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "document",
+      "name": "createdAt",
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -100,7 +138,7 @@
     },
     {
       "table": "document",
-      "name": "timestamp",
+      "name": "updatedAt",
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -111,6 +149,96 @@
     {
       "table": "document",
       "name": "collectionId",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "documentContent",
+      "name": "id",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "documentContent",
+      "name": "data",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "documentContent",
+      "name": "createdAt",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": "(CURRENT_TIMESTAMP)",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "documentContent",
+      "name": "updatedAt",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": "(CURRENT_TIMESTAMP)",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "documentContent",
+      "name": "documentId",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "openTabs",
+      "name": "id",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": true,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "openTabs",
+      "name": "order",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": "1",
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "openTabs",
+      "name": "collectionId",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "openTabs",
+      "name": "documentId",
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -132,7 +260,7 @@
       "table": "space",
       "name": "name",
       "type": "text",
-      "notNull": false,
+      "notNull": true,
       "autoincrement": false,
       "default": null,
       "generated": null,
@@ -140,7 +268,7 @@
     },
     {
       "table": "space",
-      "name": "date",
+      "name": "createdAt",
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -150,7 +278,7 @@
     },
     {
       "table": "space",
-      "name": "timestamp",
+      "name": "updatedAt",
       "type": "integer",
       "notNull": false,
       "autoincrement": false,
@@ -170,6 +298,24 @@
     {
       "table": "document",
       "name": "document_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "documentContent",
+      "name": "documentContent_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "openTabs",
+      "name": "openTabs_pk",
       "columns": [
         "id"
       ],

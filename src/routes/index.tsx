@@ -12,11 +12,11 @@ function RouteComponent() {
     const navigation = useNavigate()
     const { workspace } = useWorkspace()
 
-    useEffect(() => {
-        if(workspace.length > 0) {
-            navigation({to: "/space/$spaceId", params: {spaceId: workspace[0].id.toString()}})
-        }
-    }, [workspace.length])
+    // useEffect(() => {
+    //     if(workspace.length > 0) {
+    //         navigation({to: "/space/$spaceId", params: {spaceId: workspace[0].id.toString()}})
+    //     }
+    // }, [workspace.length])
 
 
     return <div className="flex items-center justify-center h-full w-full">

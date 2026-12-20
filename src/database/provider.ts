@@ -1,8 +1,7 @@
 import { drizzle } from "drizzle-orm/sqlite-proxy";
 import Database from "@tauri-apps/plugin-sql";
-import * as schema from "../db/schema";
+import * as schema from "./schema";
 
-// to change this shit later
 export const sqlite = await Database.load(import.meta.env.VITE_DATABASE_FILE_NAME);
 
 const query = async (sql: string, params: unknown[], rowMode: "array" | "object" | undefined) => {

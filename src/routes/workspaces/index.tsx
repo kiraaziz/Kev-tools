@@ -17,7 +17,7 @@ function RouteComponent() {
   </div>
 
   return <div>
-    {[...workspace, ...workspace].map((w) => (
+    {workspace.map((w) => (
       <div className='p-3 border-b flex items-center justify-between'>
         <div className='flex items-center justify-center gap-2'>
           <HugeiconsIcon icon={DashboardSquare01Icon} />

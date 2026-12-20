@@ -1,6 +1,6 @@
-use tauri_plugin_sql::{Migration, MigrationKind};
 use dotenvy::dotenv;
 use std::env;
+use tauri_plugin_sql::{Migration, MigrationKind};
 
 // #[tauri::command]
 // fn hello_from_ui() -> String {
@@ -10,16 +10,21 @@ use std::env;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-
     dotenv().ok();
     let db_url = env::var("VITE_DATABASE_FILE_NAME").expect("DATABASE_URL must be set");
+    let drizzle_version =
+        env::var("DRIZZLE_MIGRATION_VERSION").expect("DRIZZLE_MIGRATION_VERSION must be set");
 
     let migrations = vec![
         // Define your migrations here
         Migration {
             version: 1,
             description: "create_initial_tables",
-            sql: include_str!("../../drizzle/20261214202809_late_skrulls/migration.sql"),
+            sql: Box::leak(
+                std::fs::read_to_string(&drizzle_version)
+                    .expect("Failed to read SQL")
+                    .into_boxed_str(),
+            ),
             kind: MigrationKind::Up,
         },
     ];
