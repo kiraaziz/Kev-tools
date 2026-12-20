@@ -17,17 +17,23 @@ import { useWorkspace } from "@/store/workspaceState"
 import Loader from "../global/Loader"
 import { useEffectOnce } from 'react-use'
 import { useNavigate } from "@tanstack/react-router"
+import { toast } from "sonner"
 
 export default function WorkspaceDropdown() {
 
 
     const navigation = useNavigate()
     const [pending, startTransition] = useTransition()
-    const { reloadWorkspace, workspace, loadingWorkspace, activeWorkspace } = useWorkspace()
+    const { reloadWorkspace, workspace, loadingWorkspace, activeWorkspace, setSelectedWorkspaceId } = useWorkspace()
     const [openCreate, setOpenCreate] = useState(false)
     const [newWorkspaceName, setNewWorkspaceName] = useState("Untitled workspace")
 
     const createWorkspace = () => {
+        if (!newWorkspaceName) {
+            toast.error("Please enter a name for your workspace")
+            return
+        }
+
         startTransition(async () => {
 
             const existingNames = workspace.map(item => item.name)
@@ -35,16 +41,16 @@ export default function WorkspaceDropdown() {
             let count = 1
 
             while (existingNames.includes(name)) {
-                name = `${newWorkspaceName} ${count}`
+                name = `${newWorkspaceName} - ${count}`
                 count++
-            }   
+            }
 
             const createdWorkspace = await useCreateWorkspace(name)
             await reloadWorkspace()
             setOpenCreate(false)
 
             if (createdWorkspace) {
-                navigation({ to: "/space/$spaceId", params: { spaceId: createdWorkspace.id.toString() } })
+                setSelectedWorkspaceId(createdWorkspace.id)
             }
         })
     }
@@ -102,7 +108,7 @@ export default function WorkspaceDropdown() {
                     </div>
                         : <>
                             {workspace.map((w) => (
-                                <DropdownMenuItem onClick={() => navigation({ to: "/space/$spaceId", params: { spaceId: w.id.toString() } })}>
+                                <DropdownMenuItem onClick={() => setSelectedWorkspaceId(w.id)}>
                                     {w.name}
                                 </DropdownMenuItem>
                             ))}
@@ -115,7 +121,7 @@ export default function WorkspaceDropdown() {
                         <HugeiconsIcon icon={Plus} size={20} className="text-primary" />
                         Create Workspace
                     </DropdownMenuItem>
-                    <DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => navigation({ to: "/workspaces" })}>
                         <HugeiconsIcon icon={Settings01Icon} size={20} className="text-primary" />
                         Workspace List
                     </DropdownMenuItem>

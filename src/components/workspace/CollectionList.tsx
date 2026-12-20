@@ -6,6 +6,7 @@ import { useEffect, useState, useTransition } from "react"
 import { Input } from "../ui/input"
 import { useCreateCollection } from "@/hooks/data/Collection"
 import { cn } from "cn"
+import { toast } from "sonner"
 
 export default function CollectionList() {
 
@@ -15,6 +16,12 @@ export default function CollectionList() {
     const { activeWorkspace, reloadActiveWorkspace } = useWorkspace()
 
     const createCollection = () => {
+
+        if (!collectionName) {
+            toast.error("Please enter a name for your workspace")
+            return
+        }
+
         startTransition(async () => {
 
             if (!activeWorkspace) return
@@ -23,7 +30,7 @@ export default function CollectionList() {
             let count = 1
 
             while (existingNames.includes(name)) {
-                name = `${collectionName} ${count}`
+                name = `${collectionName} - ${count}`
                 count++
             }
 
