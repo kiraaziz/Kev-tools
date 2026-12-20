@@ -1,4 +1,4 @@
-import { useEffect, useState, useTransition } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import {
     DropdownMenu,
@@ -10,56 +10,30 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
-import { useCreateWorkspace } from "@/hooks/data/Workspace"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { CheckIcon, ChevronDown, LoaderCircleIcon, Plus, Settings01Icon, XIcon } from "@hugeicons/core-free-icons"
-import { useWorkspace } from "@/store/workspaceState"
 import Loader from "../global/Loader"
-import { useEffectOnce } from 'react-use'
 import { useNavigate } from "@tanstack/react-router"
-import { toast } from "sonner"
+import useWorkspace from "@/hooks/useWorkspace"
+import { workspaceState } from "@/store/workspaceState"
 
 export default function WorkspaceDropdown() {
 
+    const {
+        workspace,
+        loadingWorkspace,
+        activeWorkspace,
+        setSelectedWorkspaceId
+    } = workspaceState()
+    const {
+        handleCreateWorkspace,
+        pending
+    } = useWorkspace({ firstIntial: true })
 
-    const navigation = useNavigate()
-    const [pending, startTransition] = useTransition()
-    const { reloadWorkspace, workspace, loadingWorkspace, activeWorkspace, setSelectedWorkspaceId } = useWorkspace()
     const [openCreate, setOpenCreate] = useState(false)
     const [newWorkspaceName, setNewWorkspaceName] = useState("Untitled workspace")
 
-    const createWorkspace = () => {
-        if (!newWorkspaceName) {
-            toast.error("Please enter a name for your workspace")
-            return
-        }
-
-        startTransition(async () => {
-
-            const existingNames = workspace.map(item => item.name)
-            let name = newWorkspaceName
-            let count = 1
-
-            while (existingNames.includes(name)) {
-                name = `${newWorkspaceName} - ${count}`
-                count++
-            }
-
-            const createdWorkspace = await useCreateWorkspace(name)
-            await reloadWorkspace()
-            setOpenCreate(false)
-
-            if (createdWorkspace) {
-                setSelectedWorkspaceId(createdWorkspace.id)
-            }
-        })
-    }
-
-    useEffectOnce(() => {
-        startTransition(async () => {
-            await reloadWorkspace()
-        })
-    })
+    const navigation = useNavigate()
 
     useEffect(() => {
         setNewWorkspaceName("Untitled workspace")
@@ -70,7 +44,7 @@ export default function WorkspaceDropdown() {
             <div className="flex items-center justify-center">
                 <form onSubmit={(e) => {
                     e.preventDefault()
-                    createWorkspace()
+                    handleCreateWorkspace(newWorkspaceName, () => setOpenCreate(false))
                 }}>
                     <Input
                         value={newWorkspaceName}
@@ -81,7 +55,7 @@ export default function WorkspaceDropdown() {
                         className="border-none bg-transparent mr-2"
                         placeholder="workspace name" />
                 </form>
-                <Button onClick={() => createWorkspace()} size="icon-xs" variant="ghost">
+                <Button onClick={() => handleCreateWorkspace(newWorkspaceName, () => setOpenCreate(false))} size="icon-xs" variant="ghost">
                     {pending ?
                         <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />
                         : <HugeiconsIcon icon={CheckIcon} />}

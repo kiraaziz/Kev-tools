@@ -1,6 +1,6 @@
 import Loader from '@/components/global/Loader'
 import { Button } from '@/components/ui/button'
-import { useWorkspace } from '@/store/workspaceState'
+import { workspaceState } from '@/store/workspaceState'
 import { DashboardSquare01Icon, EllipsisVerticalIcon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { createFileRoute } from '@tanstack/react-router'
@@ -10,7 +10,7 @@ export const Route = createFileRoute('/workspaces/')({
 })
 
 function RouteComponent() {
-  const { loadingWorkspace, workspace, setActiveWorkspace, reloadWorkspace } = useWorkspace()
+  const { loadingWorkspace, workspace, setActiveWorkspace, reloadWorkspace } = workspaceState()
 
   if (loadingWorkspace) return <div className='flex items-center justify-center h-full w-full'>
     <Loader />

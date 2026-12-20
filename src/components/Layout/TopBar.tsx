@@ -1,10 +1,10 @@
-import Logo from "../global/Logo";
+import Logo from "../global/Logo"
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Cancel01Icon, Copy01Icon, Menu, Minus, Square } from '@hugeicons/core-free-icons'
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import { useEffect, useState } from "react";
-import { Button } from "../ui/button";
-import WorkspaceDropdown from "../workspace/WorkspaceDropdown";
+import { useEffect, useState } from "react"
+import { Button } from "../ui/button"
+import WorkspaceDropdown from "../workspace/WorkspaceDropdown"
 
 export default function TopBar() {
 

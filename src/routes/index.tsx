@@ -1,5 +1,5 @@
 import Loader from "@/components/global/Loader"
-import { useWorkspace } from "@/store/workspaceState"
+// import { useWorkspace } from "@/store/workspaceState"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useEffect } from "react"
 
@@ -9,8 +9,8 @@ export const Route = createFileRoute('/')({
 
 function RouteComponent() {
 
-    const navigation = useNavigate()
-    const { workspace } = useWorkspace()
+    // const navigation = useNavigate()
+    // const { workspace } = useWorkspace()
 
     // useEffect(() => {
     //     if(workspace.length > 0) {

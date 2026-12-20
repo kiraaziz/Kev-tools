@@ -22,10 +22,9 @@ export default function BottomBar() {
                     Search
                 </Button>
                 <Button size="xs" className="text-foreground/70" variant="ghost">
-                    V0.1
+                    {import.meta.env.VITE_VERSION}
                 </Button>
             </div>
-
         </div>
     )
 }

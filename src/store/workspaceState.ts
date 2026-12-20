@@ -2,7 +2,7 @@ import { space } from '@/database/schema'
 import { getWorkspaceDetails, listWorkspace } from '@/functions/workspace'
 import { create } from 'zustand'
 
-export const useWorkspace = create<{
+export const workspaceState = create<{
     loadingWorkspace: boolean
     workspace: typeof space.$inferSelect[]
     reloadWorkspace: () => Promise<void>
