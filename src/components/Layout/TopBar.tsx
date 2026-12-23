@@ -4,7 +4,7 @@ import { Cancel01Icon, Copy01Icon, Minus, PanelLeftIcon, PanelLeftOpenIcon, Squa
 import { getCurrentWindow } from '@tauri-apps/api/window'
 import { useEffect, useState } from "react"
 import { Button } from "../ui/button"
-import WorkspaceDropdown from "../workspace/WorkspaceDropdown"
+import WorkspaceDropdown from "../Workspace/WorkspaceDropdown"
 import { configsState } from "@/store/configsState"
 
 export default function TopBar() {

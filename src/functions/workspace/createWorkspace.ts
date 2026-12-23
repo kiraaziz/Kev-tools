@@ -4,9 +4,12 @@ import { toast } from "sonner"
 
 export const createWorkspace = async (name: string) => {
     try {
-        const [result] = await db.insert(space).values({ name }).returning()
+        const [workspace] = await db
+            .insert(space)
+            .values({ name }).returning()
         toast.success("Workspace created")
-        return result
+        
+        return workspace
     } catch (error) {
         toast.error("Failed to create workspace")
     }

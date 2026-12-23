@@ -1,6 +1,6 @@
 import Loader from '@/components/global/Loader'
 import { Button } from '@/components/ui/button'
-import WorkspaceRecord from '@/components/workspace/WorkspaceRecord'
+import WorkspaceRecord from '@/components/Workspace/WorkspaceRecord'
 import useWorkspace from '@/hooks/useWorkspace'
 import { workspaceState } from '@/store/workspaceState'
 import { ArrowLeft02Icon, DashboardSquare01Icon, EllipsisVerticalIcon, PlusFreeIcons } from '@hugeicons/core-free-icons'

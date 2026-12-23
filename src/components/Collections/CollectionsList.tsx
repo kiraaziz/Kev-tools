@@ -16,8 +16,19 @@ import {
 
 export default function CollectionList() {
 
-    const { handelCreateCollection, pending, closeAll } = useCollection({})
-    const { activeWorkspace, searchText, setSearchText, reloadActiveWorkspace } = workspaceState()
+    const {
+        handelCreateCollection,
+        closeAll,
+        pending
+    } = useCollection({})
+
+    const {
+        activeWorkspace,
+        reloadActiveWorkspace,
+        searchText,
+        setSearchText,
+    } = workspaceState()
+
     const [collectionName, setCollectionName] = useState("Untitled collection")
     const [openCreateCollection, setOpenCreateCollection] = useState(false)
     const [openSearch, setOpenSearch] = useState(false)
@@ -63,13 +74,13 @@ export default function CollectionList() {
                                     </p>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setOpenSearch(true)}>
-                                    <HugeiconsIcon icon={Search} className="h-3.5! opacity-60"/>
+                                    <HugeiconsIcon icon={Search} className="h-3.5! opacity-60" />
                                     <p className="text-foreground/70">
                                         Search
                                     </p>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setOpenCreateCollection(true)} >
-                                    <HugeiconsIcon icon={Plus} className="h-3.5! opacity-60"/>
+                                    <HugeiconsIcon icon={Plus} className="h-3.5! opacity-60" />
                                     <p className="text-foreground/70">
                                         New collection
                                     </p>
@@ -77,9 +88,6 @@ export default function CollectionList() {
                             </DropdownMenuGroup>
                         </DropdownMenuContent>
                     </DropdownMenu>
-
-
-
                 </div>
             </div>
             {openSearch && <div className="p-2 flex items-center justify-start relative gap-1">
@@ -90,11 +98,6 @@ export default function CollectionList() {
                         setSearchText(e.target.value)
                         reloadActiveWorkspace()
                     }}
-                    // onBlur={() => {
-                    //     setOpenSearch(false)
-                    //     setSearchText("")
-                    //     reloadActiveWorkspace()
-                    // }}
                     placeholder="Collection name"
                     className="pl-10 pr-12 bg-transparent border-none w-full"
                     autoFocus />

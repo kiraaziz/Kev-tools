@@ -5,7 +5,10 @@ import { toast } from "sonner"
 
 export const updateWorkspace = async (id: number, state: { [key: string]: any }) => {
     try {
-        await db.update(space).set(state).where(eq(space.id, id))
+        await db
+            .update(space)
+            .set(state)
+            .where(eq(space.id, id))
         toast.success("Workspace updated")
     } catch (error) {
         toast.error("Failed to update workspace")

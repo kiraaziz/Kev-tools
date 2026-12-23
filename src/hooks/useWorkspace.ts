@@ -5,11 +5,21 @@ import { useTransition } from "react"
 import { useEffectOnce } from "react-use"
 import { toast } from "sonner"
 
-export default function useWorkspace({ workspace, firstIntial }: { workspace?: typeof space.$inferSelect, firstIntial?: boolean }) {
+export default function useWorkspace({
+    workspace,
+    firstIntial
+}: {
+    workspace?: typeof space.$inferSelect,
+    firstIntial?: boolean
+}) {
 
-    // const navigation = useNavigate()
     const [pending, startTransition] = useTransition()
-    const { reloadWorkspace, workspace: workspaceList, setSelectedWorkspaceId, reloadActiveWorkspace } = workspaceState()
+    const {
+        reloadWorkspace,
+        workspace: workspaceList,
+        setSelectedWorkspaceId,
+        reloadActiveWorkspace
+    } = workspaceState()
 
     const handleCreateWorkspace = (newWorkspaceName: string, Next?: () => void) => {
         if (!newWorkspaceName) {
@@ -30,12 +40,12 @@ export default function useWorkspace({ workspace, firstIntial }: { workspace?: t
 
             const createdWorkspace = await createWorkspace(name)
             await reloadWorkspace()
-            await reloadActiveWorkspace()
 
-            Next && Next()
             if (createdWorkspace) {
                 setSelectedWorkspaceId(createdWorkspace.id)
             }
+
+            Next && Next()
         })
     }
 
@@ -58,16 +68,7 @@ export default function useWorkspace({ workspace, firstIntial }: { workspace?: t
 
         startTransition(async () => {
 
-            const existingNames = workspaceList.filter((ws) => ws.id !== workspace.id).map(item => item.name)
-            let name = newWorkspaceName
-            let count = 1
-
-            while (existingNames.includes(name)) {
-                name = `${newWorkspaceName} - ${count}`
-                count++
-            }
-
-            await updateWorkspace(workspace.id, { name })
+            await updateWorkspace(workspace.id, { name: newWorkspaceName })
             await reloadWorkspace()
             await reloadActiveWorkspace()
             Next && Next()

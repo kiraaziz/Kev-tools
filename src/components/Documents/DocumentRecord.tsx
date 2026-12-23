@@ -1,4 +1,3 @@
-import { getWorkspaceDetails } from "@/functions/workspace";
 import useDocument from "@/hooks/useDocument";
 import { useState } from "react";
 import { Copy01Icon, Delete01Icon, EllipsisVerticalIcon, InputCursorTextIcon, LoaderCircleIcon } from "@hugeicons/core-free-icons";
@@ -22,8 +21,9 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Input } from "../ui/input";
+import { documentType } from "@/types/document";
 
-export default function DocumentRecord({ document }: { document: NonNullable<Awaited<ReturnType<typeof getWorkspaceDetails>>>["collection"][number]["document"][number] }) {
+export default function DocumentRecord({ document }: { document: documentType }) {
 
   const [newName, setNewName] = useState(document.name)
   const [openRename, setOpenRename] = useState(false)

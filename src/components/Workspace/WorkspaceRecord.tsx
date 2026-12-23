@@ -16,6 +16,8 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+import { workspaceState } from "@/store/workspaceState";
+import { cn } from "cn";
 
 export default function WorkspaceRecord({ w }: { w: typeof space.$inferSelect }) {
 
@@ -30,24 +32,29 @@ export default function WorkspaceRecord({ w }: { w: typeof space.$inferSelect })
         handleClone
     } = useWorkspace({ workspace: w })
 
+    const {
+        selectedWorkspaceId,
+        setSelectedWorkspaceId
+    } = workspaceState()
+
     return (<>
-        <div className='pl-7 p-2 border-b flex items-center justify-between'>
-            <div className='flex items-center justify-center gap-2'>
+        <div className={cn(`${w.id === selectedWorkspaceId && "bg-muted/40"} pl-7 px-2 border-b flex items-center justify-between `)}>
+            <div className='flex items-center justify-start gap-2 flex-1 h-full'>
                 <HugeiconsIcon icon={DashboardSquare01Icon} size={17} />
                 {openRename ?
                     <form onSubmit={(e) => {
                         e.preventDefault()
                         handleRenameWorkspace(newName, () => setOpenRename(false))
-                    }}>
+                    }} className="py-4">
                         <Input
                             disabled={pending}
                             value={newName}
                             onChange={e => setNewName(e.target.value)}
                             autoFocus
-                            className="border-none bg-transparent"
+                            className="bg-transparent"
                         />
                     </form>
-                    : <h1 className='text-foreground/70 text-sm'>{w.name}</h1>}
+                    : <button onClick={()=>setSelectedWorkspaceId(w.id)} className='text-foreground/70  py-4 h-full text-sm text-left flex-1'>{w.name}</button>}
             </div>
             <DropdownMenu>
                 <DropdownMenuTrigger>

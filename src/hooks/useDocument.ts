@@ -1,20 +1,49 @@
+import { createDocument } from "@/functions/document"
 import { deleteDocument } from "@/functions/document/deleteDocument"
 import { updateDocument } from "@/functions/document/updateDocument"
-import { getWorkspaceDetails } from "@/functions/workspace"
 import { workspaceState } from "@/store/workspaceState"
+import { collectionType } from "@/types/collection"
+import { documentType } from "@/types/document"
 import { useTransition } from "react"
 import { toast } from "sonner"
 
-export default function useDocument({ document }: { document: NonNullable<Awaited<ReturnType<typeof getWorkspaceDetails>>>["collection"][number]["document"][number] }) {
+export default function useDocument({
+    document,
+    collection
+}: {
+    document?: documentType
+    collection?: collectionType
+}) {
 
     const [pending, startTransition] = useTransition()
-    const { activeWorkspace, reloadActiveWorkspace } = workspaceState()
+    const {
+        activeWorkspace,
+        reloadActiveWorkspace
+    } = workspaceState()
 
-    const handleDeleteDocument = () => {
-        if (!document) return
+    const handleCreateDocument = (documentName: string, Next?: () => void) => {
+
+        if (!collection) return
+        if (!documentName) {
+            toast.error("Please enter a name for your document")
+            return
+        }
+
         startTransition(async () => {
-            await deleteDocument(document.id)
+
+            if (!activeWorkspace) return
+            const existingNames = collection.document.map(item => item.name) || []
+            let name = documentName
+            let count = 1
+
+            while (existingNames.includes(name)) {
+                name = `${documentName} - ${count}`
+                count++
+            }
+
+            await createDocument(name, collection?.id)
             await reloadActiveWorkspace()
+            Next && Next()
         })
     }
 
@@ -28,18 +57,17 @@ export default function useDocument({ document }: { document: NonNullable<Awaite
 
         startTransition(async () => {
 
-            const existingNames = activeWorkspace.collection.find((c) => c.id !== document.collectionId)?.document.filter((d) => d.id !== document.id).map((d) => d.name)
-            let name = newDocumentName
-            let count = 1
-
-            while ((existingNames || []).includes(name)) {
-                name = `${newDocumentName} - ${count}`
-                count++
-            }
-
-            await updateDocument(document.id, { name })
+            await updateDocument(document.id, { name: newDocumentName })
             await reloadActiveWorkspace()
             Next && Next()
+        })
+    }
+
+    const handleDeleteDocument = () => {
+        if (!document) return
+        startTransition(async () => {
+            await deleteDocument(document.id)
+            await reloadActiveWorkspace()
         })
     }
 
@@ -47,11 +75,11 @@ export default function useDocument({ document }: { document: NonNullable<Awaite
     const handleClone = () => toast.info("Not ready yet")
 
     return {
+        handleCreateDocument,
         handleDeleteDocument,
         handleRenameDocument,
         handleClone,
 
         pending,
-
     }
 }

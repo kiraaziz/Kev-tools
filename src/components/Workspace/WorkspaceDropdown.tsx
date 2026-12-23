@@ -27,6 +27,7 @@ export default function WorkspaceDropdown() {
         selectedWorkspaceId,
         setSelectedWorkspaceId
     } = workspaceState()
+
     const {
         handleCreateWorkspace,
         pending
@@ -84,9 +85,11 @@ export default function WorkspaceDropdown() {
                     </div>
                         : <>
                             {workspace.map((w) => (
-                                <DropdownMenuItem className={cn(selectedWorkspaceId === w.id && "bg-primary/5 text-primary" , "truncate")} onClick={() => setSelectedWorkspaceId(w.id)}>
+                                <DropdownMenuItem
+                                    className={cn(selectedWorkspaceId === w.id && "bg-primary/5 text-primary", "truncate")}
+                                    onClick={() => setSelectedWorkspaceId(w.id)}>
                                     {w.name}
-                                   <HugeiconsIcon className={cn(selectedWorkspaceId !== w.id && "opacity-0", "ml-auto")} icon={CheckIcon}/>
+                                    <HugeiconsIcon className={cn(selectedWorkspaceId !== w.id && "opacity-0", "ml-auto")} icon={CheckIcon} />
                                 </DropdownMenuItem>
                             ))}
                         </>}

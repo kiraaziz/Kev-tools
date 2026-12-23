@@ -1,4 +1,3 @@
-import { getWorkspaceDetails } from "@/functions/workspace"
 import { CheckIcon, ChevronRight, Copy01Icon, Delete01Icon, EllipsisVerticalIcon, FilePlusIcon, InputCursorTextIcon, LoaderCircleIcon, PlusIcon, XIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "cn"
@@ -25,12 +24,13 @@ import useCollection from "@/hooks/useCollection"
 import { useEffect, useState } from "react"
 import { Input } from "../ui/input"
 import DocumentRecord from "../Documents/DocumentRecord"
+import useDocument from "@/hooks/useDocument"
+import { collectionType } from "@/types/collection"
 
-export default function CollectionItem({ collection }: { collection: NonNullable<Awaited<ReturnType<typeof getWorkspaceDetails>>>["collection"][number] }) {
+export default function CollectionItem({ collection }: { collection: collectionType }) {
 
     const [newDocumentName, setNewDocumentName] = useState("Untitled")
     const [openCreateDocument, setOpenCreateDocument] = useState(false)
-
     const [newName, setNewName] = useState(collection.name)
     const [openRename, setOpenRename] = useState(false)
     const [openDelete, setOpenDelete] = useState(false)
@@ -38,7 +38,6 @@ export default function CollectionItem({ collection }: { collection: NonNullable
     const {
         open,
         setOpen,
-        handleCreateDocument,
         pending,
 
         handleRenameCollection,
@@ -46,6 +45,7 @@ export default function CollectionItem({ collection }: { collection: NonNullable
         handleClone
     } = useCollection({ collection })
 
+    const { handleCreateDocument } = useDocument({ collection: collection })
     useEffect(() => {
         setNewDocumentName("Untitled")
     }, [openCreateDocument])
