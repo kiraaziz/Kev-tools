@@ -28,6 +28,8 @@ import useDocument from "@/hooks/useDocument"
 import { collectionType } from "@/types/collection"
 import { workspaceState } from "@/store/workspaceState"
 import { useTabs } from "@/hooks/useTags"
+import { SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
+import SortableItem from "../global/SortableItem"
 
 export default function CollectionItem({ collection }: { collection: collectionType }) {
 
@@ -143,11 +145,13 @@ export default function CollectionItem({ collection }: { collection: collectionT
                     }
                     <div className="-space-y-0.5">
                         {(collection.document && collection.document.length > 0) ?
-                            <>
+                            <SortableContext items={collection.document.map(d => `document-${d.id}`)} strategy={verticalListSortingStrategy}>
                                 {collection.document.map((document) => (
-                                    <DocumentRecord key={document.id} document={document} />
+                                    <SortableItem key={document.id} id={document.id} type="document">
+                                        <DocumentRecord document={document} />
+                                    </SortableItem>
                                 ))}
-                            </>
+                            </SortableContext>
                             : <div className="px-4 group hover:bg-muted/40 ease-in-out duration-200">
                                 <div className="pl-3 border-l py-1">
                                     <button disabled={pending} onClick={() => handleCreateDocument("Untitled")} className="text-xs opacity-70 mt-1 hover:opacity-90 ease-in-out duration-200 text-primary gap-1 w-full flex items-center">

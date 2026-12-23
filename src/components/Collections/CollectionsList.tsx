@@ -4,7 +4,6 @@ import { Button } from "../ui/button"
 import { useEffect, useState } from "react"
 import { Input } from "../ui/input"
 import { workspaceState } from "@/store/workspaceState"
-import CollectionItem from "./CollectionItem"
 import useCollection from "@/hooks/useCollection"
 import {
     DropdownMenu,
@@ -13,6 +12,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import ReorderHandler from "./ReorderHandler"
 
 export default function CollectionList() {
 
@@ -130,13 +130,10 @@ export default function CollectionList() {
             </div>}
 
             <div className="pb-3" />
-            {activeWorkspace && activeWorkspace.collection.map((collection) => (
-                <CollectionItem collection={collection} />
-            ))}
-
+            <ReorderHandler />
             {activeWorkspace && activeWorkspace.collection.length === 0 && <div className="flex items-center justify-center p-5 flex-col">
                 <span className="text-sm text-foreground/70">No collections found.</span>
-                <Button onClick={()=>handelCreateCollection("Untitled collection")} size="sm" variant="ghost" className="gap-1 text-primary">
+                <Button onClick={() => handelCreateCollection("Untitled collection")} size="sm" variant="ghost" className="gap-1 text-primary">
                     <HugeiconsIcon icon={Plus} size={10} />
                     Create new
                 </Button>
