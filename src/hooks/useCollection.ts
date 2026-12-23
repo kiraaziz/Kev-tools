@@ -1,9 +1,11 @@
+import { cloneCollection } from "@/functions/cloneData"
 import { createCollection, deleteCollection, updateCollection } from "@/functions/collection"
 import { closeAllCollection } from "@/functions/collection/closeAllCollection"
 import { workspaceState } from "@/store/workspaceState"
 import { collectionType } from "@/types/collection"
 import { useEffect, useState, useTransition } from "react"
 import { toast } from "sonner"
+import { useTabs } from "./useTabs"
 
 export default function useCollection({
     collection
@@ -17,6 +19,8 @@ export default function useCollection({
         activeWorkspace,
         reloadActiveWorkspace
     } = workspaceState()
+
+    const { switchSelection } = useTabs()
 
     const handelCreateCollection = (documentName: string, Next?: () => void) => {
 
@@ -68,7 +72,18 @@ export default function useCollection({
         })
     }
 
-    const handleClone = () => toast.info("Not ready yet")
+    const handleClone = () => {
+        if (!collection) return
+        startTransition(async () => {
+            const newCollection = await cloneCollection(collection.id)
+            await reloadActiveWorkspace()
+
+            if (newCollection) {
+                switchSelection(newCollection.id, null)
+            }
+        })
+    }
+
 
     const closeAll = () => {
         startTransition(async () => {

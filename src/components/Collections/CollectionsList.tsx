@@ -1,4 +1,4 @@
-import { CheckIcon, EllipsisVerticalIcon, EyeClosedIcon, LibrariesIcon, LoaderCircleIcon, Plus, Search, XIcon } from "@hugeicons/core-free-icons"
+import { EllipsisVerticalIcon, EyeClosedIcon, LibrariesIcon, LoaderCircleIcon, Plus, Search, XIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Button } from "../ui/button"
 import { useEffect, useState } from "react"
@@ -12,6 +12,14 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+    AlertDialog,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import ReorderHandler from "./ReorderHandler"
 
 export default function CollectionList() {
@@ -44,44 +52,44 @@ export default function CollectionList() {
 
     return (
         <div>
-            <div className="border-b px-1.5 py-1 flex items-center justify-between">
+            <div className="border-b border-border/50 px-2 py-1.5 flex items-center justify-between">
                 <div className="flex items-center justify-center gap-1 text-foreground/80">
-                    <HugeiconsIcon strokeWidth={1.2} icon={LibrariesIcon} size={17} />
+                    <HugeiconsIcon icon={LibrariesIcon} size={19} className="opacity-70" />
                     <h2 className="text-sm">Collections</h2>
                 </div>
                 <div className="flex items-center justify-center gap-0">
-                    <Button onClick={() => setOpenSearch(!openSearch)} size="icon-xs" variant="ghost">
-                        <HugeiconsIcon icon={Search} />
+                    <Button onClick={() => setOpenSearch(!openSearch)} className="opacity-70" size="icon-xs" variant="ghost">
+                        <HugeiconsIcon icon={Search}  />
                     </Button>
                     <Button onClick={() => setOpenCreateCollection(true)} size="icon-xs" variant="ghost">
-                        <HugeiconsIcon icon={Plus} />
+                        <HugeiconsIcon icon={Plus} className="opacity-70"/>
                     </Button>
 
                     <DropdownMenu>
                         <DropdownMenuTrigger>
-                            <Button disabled={pending} size="icon-xs" variant="ghost">
+                            <Button disabled={pending} size="icon-xs" variant="ghost" className="opacity-70">
                                 {pending ?
                                     <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />
                                     : <HugeiconsIcon icon={EllipsisVerticalIcon} />}
                             </Button>
                         </DropdownMenuTrigger>
-                        <DropdownMenuContent>
+                        <DropdownMenuContent className="min-w-36">
                             <DropdownMenuGroup>
                                 <DropdownMenuItem onClick={() => closeAll()}>
-                                    <HugeiconsIcon icon={EyeClosedIcon} className="h-3.5! opacity-60" />
-                                    <p className="text-foreground/70">
+                                    <HugeiconsIcon icon={EyeClosedIcon} className="h-3! opacity-60" />
+                                    <p className="text-foreground/70 text-xs!">
                                         Close all
                                     </p>
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => setOpenSearch(true)}>
-                                    <HugeiconsIcon icon={Search} className="h-3.5! opacity-60" />
-                                    <p className="text-foreground/70">
+                                    <HugeiconsIcon icon={Search} className="h-3! opacity-60" />
+                                    <p className="text-foreground/70 text-xs">
                                         Search
                                     </p>
                                 </DropdownMenuItem>
-                                <DropdownMenuItem onClick={() => setOpenCreateCollection(true)} >
-                                    <HugeiconsIcon icon={Plus} className="h-3.5! opacity-60" />
-                                    <p className="text-foreground/70">
+                                <DropdownMenuItem onClick={() => setOpenCreateCollection(true)}>
+                                    <HugeiconsIcon icon={Plus} className="h-3! opacity-60" />
+                                    <p className="text-foreground/70 text-xs">
                                         New collection
                                     </p>
                                 </DropdownMenuItem>
@@ -106,29 +114,6 @@ export default function CollectionList() {
                 </Button>
             </div>}
 
-            {openCreateCollection && <div className="p-2 flex items-center justify-start gap-1">
-                <form onSubmit={(e) => {
-                    e.preventDefault()
-                    handelCreateCollection(collectionName, () => setOpenCreateCollection(false))
-                }} className="flex-1">
-                    <Input
-                        value={collectionName}
-                        onChange={(e) => setCollectionName(e.target.value)}
-                        onBlur={() => setOpenCreateCollection(false)}
-                        placeholder="Collection name"
-                        className="bg-transparent border-none w-full"
-                        autoFocus />
-                </form>
-                <Button onClick={() => handelCreateCollection(collectionName, () => setOpenCreateCollection(false))} size="icon-xs" variant="ghost">
-                    {pending ?
-                        <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />
-                        : <HugeiconsIcon icon={CheckIcon} />}
-                </Button>
-                <Button disabled={pending} onClick={() => setOpenCreateCollection(false)} size="icon-xs" variant="ghost">
-                    <HugeiconsIcon icon={XIcon} />
-                </Button>
-            </div>}
-
             <div className="pb-3" />
             <ReorderHandler />
             {activeWorkspace && activeWorkspace.collection.length === 0 && <div className="flex items-center justify-center p-5 flex-col">
@@ -138,6 +123,35 @@ export default function CollectionList() {
                     Create new
                 </Button>
             </div>}
+
+            <AlertDialog open={openCreateCollection} onOpenChange={setOpenCreateCollection}>
+                <AlertDialogContent>
+                    <form
+                        className="grid"
+                        onSubmit={(e) => {
+                            e.preventDefault()
+                            handelCreateCollection(collectionName, () => setOpenCreateCollection(false))
+                        }}>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Create collection</AlertDialogTitle>
+                        </AlertDialogHeader>
+                        <Input
+                            value={collectionName}
+                            onChange={(e) => setCollectionName(e.target.value)}
+                            disabled={pending}
+                            placeholder="Collection name"
+                            autoFocus
+                        />
+                        <AlertDialogFooter className="mt-4">
+                            <AlertDialogCancel type="button" disabled={pending}>Cancel</AlertDialogCancel>
+                            <Button type="submit" disabled={pending}>
+                                {pending && <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />}
+                                Create
+                            </Button>
+                        </AlertDialogFooter>
+                    </form>
+                </AlertDialogContent>
+            </AlertDialog>
         </div>
     )
 }

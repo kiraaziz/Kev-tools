@@ -1,3 +1,4 @@
+import WorkspaceList from "@/components/Workspace/WorkspaceList"
 import { workspaceState } from "@/store/workspaceState"
 import { createFileRoute } from "@tanstack/react-router"
 
@@ -10,14 +11,11 @@ function RouteComponent() {
     const {
         selectedCollection,
         selectedDocument,
-        activeWorkspace
     } = workspaceState()
 
+    if (!selectedCollection && !selectedDocument) return <WorkspaceList />
+
     return <div className="flex items-center justify-center h-full w-full">
-        collection :        {JSON.stringify(selectedCollection)}
-        <br />
-        document:  {JSON.stringify(selectedDocument)}
-        <br />
-        {activeWorkspace?.savedState}
+
     </div>
 }

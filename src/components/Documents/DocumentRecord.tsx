@@ -24,7 +24,7 @@ import { Input } from "../ui/input";
 import { documentType } from "@/types/document";
 import { workspaceState } from "@/store/workspaceState";
 import { cn } from "cn";
-import { useTabs } from "@/hooks/useTags";
+import { useTabs } from "@/hooks/useTabs";
 
 export default function DocumentRecord({ document }: { document: documentType }) {
 
@@ -49,7 +49,7 @@ export default function DocumentRecord({ document }: { document: documentType })
       <div className="pl-3 border-l">
         <div className="flex px-2 items-center justify-between gap-1 text-sm p-0.5 text-foreground/60">
           <button type="button" className="flex flex-1 items-center justify-start">
-            <p>
+            <p className="truncate">
               <span className="text-green-400 pr-2">GET</span>
               {document.name}
             </p>
@@ -69,20 +69,20 @@ export default function DocumentRecord({ document }: { document: documentType })
                     setNewName(document.name)
                     setOpenRename(true)
                   }}>
-                    <HugeiconsIcon icon={InputCursorTextIcon} />
-                    <p className="text-foreground/70">
+                    <HugeiconsIcon className="w-3 opacity-60" icon={InputCursorTextIcon} />
+                    <p className="text-xs! text-foreground/70">
                       Rename
                     </p>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => setOpenDelete(true)}>
-                    <HugeiconsIcon icon={Delete01Icon} />
-                    <p className="text-foreground/70">
+                    <HugeiconsIcon className="w-3 opacity-60" icon={Delete01Icon} />
+                    <p className="text-xs! text-foreground/70">
                       Delete
                     </p>
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => handleClone()}>
-                    <HugeiconsIcon icon={Copy01Icon} />
-                    <p className="text-foreground/70">
+                    <HugeiconsIcon className="w-3 opacity-60" icon={Copy01Icon} />
+                    <p className="text-xs! text-foreground/70">
                       Clone
                     </p>
                   </DropdownMenuItem>
@@ -96,7 +96,7 @@ export default function DocumentRecord({ document }: { document: documentType })
           <AlertDialog open={openRename} onOpenChange={setOpenRename}>
             <AlertDialogContent>
               <form
-                className="grid gap-4"
+                className="grid"
                 onSubmit={(e) => {
                   e.preventDefault()
                   handleRenameDocument(newName, () => setOpenRename(false))
@@ -110,7 +110,7 @@ export default function DocumentRecord({ document }: { document: documentType })
                   onChange={e => setNewName(e.target.value)}
                   autoFocus
                 />
-                <AlertDialogFooter>
+                <AlertDialogFooter className="mt-4">
                   <AlertDialogCancel type="button" disabled={pending}>Cancel</AlertDialogCancel>
                   <Button type="submit" disabled={pending}>
                     {pending && <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />}

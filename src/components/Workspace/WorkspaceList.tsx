@@ -3,15 +3,11 @@ import { Button } from '@/components/ui/button'
 import WorkspaceRecord from '@/components/Workspace/WorkspaceRecord'
 import useWorkspace from '@/hooks/useWorkspace'
 import { workspaceState } from '@/store/workspaceState'
-import { ArrowLeft02Icon, DashboardSquare01Icon, EllipsisVerticalIcon, PlusFreeIcons } from '@hugeicons/core-free-icons'
+import { PlusFreeIcons } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { createFileRoute } from '@tanstack/react-router'
 
-export const Route = createFileRoute('/workspaces/')({
-  component: RouteComponent,
-})
 
-function RouteComponent() {
+export default function WorkspaceList() {
 
   const { handleCreateWorkspace, pending } = useWorkspace({})
   const { loadingWorkspace, workspace } = workspaceState()
@@ -23,9 +19,6 @@ function RouteComponent() {
   return <div>
     <div className='flex items-center justify-between p-3'>
       <div className='flex items-center justify-center gap-1.5'>
-        <Button variant="ghost">
-          <HugeiconsIcon icon={ArrowLeft02Icon} />
-        </Button>
         <h1>Workspaces</h1>
       </div>
       <Button disabled={pending} onClick={() => handleCreateWorkspace("Untitled workspace")}>
@@ -33,6 +26,7 @@ function RouteComponent() {
         Create Workspace
       </Button>
     </div>
+    <div className='w-full border-t' />
     {workspace.map((w) => (
       <WorkspaceRecord w={w} />
     ))}

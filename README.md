@@ -7,8 +7,8 @@
 - x first time (first workspace ) ==> default collection and document ==> auto open
 - x enhance popups, remane input ==> fix rename form
 - x add aniamtion (drop and drag to reorder)
-- enhnace ui
+- x enhnace ui
 - document basic selector
-- active clone
+- x active clone
 
 ====> 

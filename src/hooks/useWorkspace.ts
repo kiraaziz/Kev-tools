@@ -1,4 +1,5 @@
 import { space } from "@/database/schema"
+import { cloneWorkspace } from "@/functions/cloneData"
 import { createWorkspace, deleteWorkspace, updateWorkspace } from "@/functions/workspace"
 import { workspaceState } from "@/store/workspaceState"
 import { useTransition } from "react"
@@ -77,7 +78,16 @@ export default function useWorkspace({
 
 
     const handleDownload = () => toast.info("Not ready yet")
-    const handleClone = () => toast.info("Not ready yet")
+    const handleClone = () => {
+        if (!workspace) return
+        startTransition(async () => {
+            const newWorkspace = await cloneWorkspace(workspace.id)
+            if (newWorkspace) {
+                setSelectedWorkspaceId(newWorkspace.id)
+            }
+            await reloadWorkspace()
+        })
+    }
 
     useEffectOnce(() => {
         firstIntial && reloadWorkspace()

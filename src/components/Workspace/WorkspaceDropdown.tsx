@@ -21,10 +21,10 @@ import { Input } from "@/components/ui/input"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { CheckIcon, ChevronDown, LoaderCircleIcon, Plus, Settings01Icon } from "@hugeicons/core-free-icons"
 import Loader from "../global/Loader"
-import { useNavigate } from "@tanstack/react-router"
 import useWorkspace from "@/hooks/useWorkspace"
 import { workspaceState } from "@/store/workspaceState"
 import { cn } from "cn"
+import { useTabs } from "@/hooks/useTabs"
 
 export default function WorkspaceDropdown() {
 
@@ -40,11 +40,10 @@ export default function WorkspaceDropdown() {
         handleCreateWorkspace,
         pending
     } = useWorkspace({ firstIntial: true })
+    const { switchSelection } = useTabs()
 
     const [openCreate, setOpenCreate] = useState(false)
     const [newWorkspaceName, setNewWorkspaceName] = useState("Untitled workspace")
-
-    const navigation = useNavigate()
 
     useEffect(() => {
         setNewWorkspaceName("Untitled workspace")
@@ -83,7 +82,7 @@ export default function WorkspaceDropdown() {
                             <HugeiconsIcon icon={Plus} size={20} className="text-foreground/70" />
                             Create Workspace
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => navigation({ to: "/workspaces" })}>
+                        <DropdownMenuItem onClick={() => switchSelection(null, null)}>
                             <HugeiconsIcon icon={Settings01Icon} size={20} className="text-foreground/70" />
                             Workspace List
                         </DropdownMenuItem>
@@ -94,7 +93,7 @@ export default function WorkspaceDropdown() {
             <AlertDialog open={openCreate} onOpenChange={setOpenCreate}>
                 <AlertDialogContent>
                     <form
-                        className="grid gap-4"
+                        className="grid"
                         onSubmit={(e) => {
                             e.preventDefault()
                             handleCreateWorkspace(newWorkspaceName, () => setOpenCreate(false))
@@ -109,7 +108,7 @@ export default function WorkspaceDropdown() {
                             disabled={pending}
                             placeholder="workspace name"
                         />
-                        <AlertDialogFooter>
+                        <AlertDialogFooter className="mt-4">
                             <AlertDialogCancel type="button" disabled={pending}>Cancel</AlertDialogCancel>
                             <Button type="submit" disabled={pending}>
                                 {pending && <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />}

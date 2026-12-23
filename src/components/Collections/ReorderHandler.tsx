@@ -1,4 +1,4 @@
-// SOME S*** WRITEN BY FU***** CLAUDE
+// SOME S*** WRITEN BY FU***** CLAUDE TO CHANGE LATER
 import { closestCenter, CollisionDetection, DndContext, DragEndEvent, DragOverEvent, DragOverlay, PointerSensor, pointerWithin, useSensor, useSensors } from "@dnd-kit/core"
 import { arrayMove, SortableContext, verticalListSortingStrategy } from "@dnd-kit/sortable"
 import SortableItem from "../global/SortableItem"

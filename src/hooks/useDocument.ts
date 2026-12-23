@@ -6,6 +6,8 @@ import { collectionType } from "@/types/collection"
 import { documentType } from "@/types/document"
 import { useTransition } from "react"
 import { toast } from "sonner"
+import { useTabs } from "./useTabs"
+import { cloneDocument } from "@/functions/cloneData"
 
 export default function useDocument({
     document,
@@ -15,6 +17,7 @@ export default function useDocument({
     collection?: collectionType
 }) {
 
+    const { switchSelection } = useTabs()
     const [pending, startTransition] = useTransition()
     const {
         activeWorkspace,
@@ -41,8 +44,11 @@ export default function useDocument({
                 count++
             }
 
-            await createDocument(name, collection?.id)
+            const documentRecord = await createDocument(name, collection?.id)
             await reloadActiveWorkspace()
+            if (documentRecord) {
+                switchSelection(collection.id, documentRecord.id)
+            }
             Next && Next()
         })
     }
@@ -72,7 +78,16 @@ export default function useDocument({
     }
 
 
-    const handleClone = () => toast.info("Not ready yet")
+    const handleClone = () => {
+        if (!document) return
+        startTransition(async () => {
+            const newDocument = await cloneDocument(document.id)
+            await reloadActiveWorkspace()
+            if (newDocument) {
+                switchSelection(newDocument.collectionId, newDocument.id)
+            }
+        })
+    }
 
     return {
         handleCreateDocument,

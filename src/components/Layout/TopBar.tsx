@@ -22,9 +22,9 @@ export default function TopBar() {
     }, [])
 
     return (
-        <div className="titlebar w-full grid select-none border-b">
+        <div className="titlebar w-full grid select-none border-b border-border/50">
             <div className="flex items-center justify-between">
-                <div className="px-1 flex items-center justify-center gap-1">
+                <div className="px-1 flex items-center justify-center">
                     <Button onClick={() => setOpenSideBar(!openSideBar)} size="icon" variant="ghost">
                         <HugeiconsIcon icon={!openSideBar ? PanelLeftIcon : PanelLeftOpenIcon} size={16} className="text-foreground/60" />
                     </Button>
