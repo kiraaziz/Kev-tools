@@ -16,6 +16,12 @@ export const workspaceState = create<{
     activeWorkspace: Awaited<ReturnType<typeof getWorkspaceDetails>> | null
     reloadActiveWorkspace: () => Promise<void>
     setActiveWorkspace: (workspaceId: number) => Promise<void>
+
+    selectedCollection: number | null
+    setSelectedCollection: (collectionId: number | null) => void
+
+    selectedDocument: number | null
+    setSelectedDocument: (documentId: number | null) => void
 }>((set, get) => ({
 
     loadingWorkspace: false,
@@ -53,11 +59,20 @@ export const workspaceState = create<{
         const workspace = await getWorkspaceDetails(get().selectedWorkspaceId as number, get().searchText)
 
         if (workspace) {
-            set({ activeWorkspace: workspace })
+            const raw = workspace.savedState
+            const previous = typeof raw === 'string' && raw ? JSON.parse(raw) : raw
+
+            set({ activeWorkspace: workspace, selectedCollection: previous.collection, selectedDocument: previous.document })
         } else {
             if (get().workspace && get().workspace.length > 0) {
                 set({ selectedWorkspaceId: get().workspace[0].id })
             }
         }
-    }
+    },
+
+    selectedCollection: null,
+    setSelectedCollection: (id) => set({ selectedCollection: id }),
+
+    selectedDocument: null,
+    setSelectedDocument: (id) => set({ selectedDocument: id }),
 }))

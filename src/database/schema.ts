@@ -4,6 +4,7 @@ import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 export const space = sqliteTable("space", {
   id: integer({ mode: "number" }).primaryKey({ autoIncrement: true }),
   name: text().notNull(),
+  savedState: text({mode: "json"}).default({}),
   createdAt: integer({ mode: "timestamp" }).default(sql`(CURRENT_TIMESTAMP)`),
   updatedAt: integer({ mode: "timestamp" }).default(sql`(CURRENT_TIMESTAMP)`),
 })

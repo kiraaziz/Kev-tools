@@ -26,6 +26,8 @@ import { Input } from "../ui/input"
 import DocumentRecord from "../Documents/DocumentRecord"
 import useDocument from "@/hooks/useDocument"
 import { collectionType } from "@/types/collection"
+import { workspaceState } from "@/store/workspaceState"
+import { useTabs } from "@/hooks/useTags"
 
 export default function CollectionItem({ collection }: { collection: collectionType }) {
 
@@ -46,18 +48,27 @@ export default function CollectionItem({ collection }: { collection: collectionT
     } = useCollection({ collection })
 
     const { handleCreateDocument } = useDocument({ collection: collection })
+
+    const {
+        selectedCollection,
+        selectedDocument
+    } = workspaceState()
+
+    const { switchSelection } = useTabs()
+
     useEffect(() => {
         setNewDocumentName("Untitled")
     }, [openCreateDocument])
 
     return (
         <div>
-            <div className="flex px-2 items-center justify-between gap-1 text-sm p-0.5 text-foreground/70 group hover:bg-muted/40 ease-in-out duration-200">
+            <div className={`${selectedCollection === collection.id && !selectedDocument ? "bg-muted/40 border-border" : "border-transparent"} border-y flex px-2 items-center justify-between gap-1 text-sm p-0.5 text-foreground/70 group hover:bg-muted/40 ease-in-out duration-200`}>
                 <button onClick={() => setOpen(!open)}>
                     <HugeiconsIcon icon={ChevronRight} size={17} className={cn(!open ? "rotate-0" : "rotate-90", "transition-all ease-in-out duration-200")} />
                 </button>
                 <button onClick={() => {
                     setOpen(true)
+                    switchSelection( collection.id, null)
                 }} className=" flex flex-1 items-center justify-start">
 
                     {openRename ?
@@ -70,7 +81,7 @@ export default function CollectionItem({ collection }: { collection: collectionT
                                 value={newName}
                                 onChange={e => setNewName(e.target.value)}
                                 autoFocus
-                                className="border-none bg-transparent"
+                            // className="border-none bg-transparent"
                             />
                         </form>
                         : <p>{collection.name}</p>}
@@ -142,15 +153,11 @@ export default function CollectionItem({ collection }: { collection: collectionT
                             </Button>
                         </div>
                     }
-                    <div className="">
+                    <div className="-space-y-0.5">
                         {(collection.document && collection.document.length > 0) ?
                             <>
                                 {collection.document.map((document) => (
-                                    <div className=" pl-4 group hover:bg-muted/40 ease-in-out duration-200">
-                                        <div className="pl-3 border-l">
-                                            <DocumentRecord document={document} />
-                                        </div>
-                                    </div>
+                                    <DocumentRecord document={document} />
                                 ))}
                             </>
                             : <div className=" px-4 group hover:bg-muted/40 ease-in-out duration-200">

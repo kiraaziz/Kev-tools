@@ -133,6 +133,14 @@ export default function CollectionList() {
             {activeWorkspace && activeWorkspace.collection.map((collection) => (
                 <CollectionItem collection={collection} />
             ))}
+
+            {activeWorkspace && activeWorkspace.collection.length === 0 && <div className="flex items-center justify-center p-5 flex-col">
+                <span className="text-sm text-foreground/70">No collections found.</span>
+                <Button onClick={()=>handelCreateCollection("Untitled collection")} size="sm" variant="ghost" className="gap-1 text-primary">
+                    <HugeiconsIcon icon={Plus} size={10} />
+                    Create new
+                </Button>
+            </div>}
         </div>
     )
 }

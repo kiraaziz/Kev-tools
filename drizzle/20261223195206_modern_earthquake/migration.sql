@@ -36,6 +36,7 @@ CREATE TABLE `openTabs` (
 CREATE TABLE `space` (
 	`id` integer PRIMARY KEY AUTOINCREMENT,
 	`name` text NOT NULL,
+	`savedState` text DEFAULT '{}',
 	`createdAt` integer DEFAULT (CURRENT_TIMESTAMP),
 	`updatedAt` integer DEFAULT (CURRENT_TIMESTAMP)
 );

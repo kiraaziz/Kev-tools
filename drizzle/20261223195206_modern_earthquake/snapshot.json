@@ -1,7 +1,7 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "8db1c744-0caa-48c0-ad4b-c517c4315c16",
+  "id": "34d4e2ec-048a-4822-a329-8127a94ee73f",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -273,6 +273,16 @@
       "notNull": true,
       "autoincrement": false,
       "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "space",
+      "name": "savedState",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": "'{}'",
       "generated": null,
       "entityType": "columns"
     },
