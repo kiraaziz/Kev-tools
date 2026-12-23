@@ -1,4 +1,5 @@
-import { createCollection, updateCollection } from "@/functions/collection"
+import { createCollection, deleteCollection, updateCollection } from "@/functions/collection"
+import { closeAllCollection } from "@/functions/collection/closeAllCollection"
 import { createDocument } from "@/functions/document"
 import { getWorkspaceDetails } from "@/functions/workspace"
 import { workspaceState } from "@/store/workspaceState"
@@ -11,8 +12,20 @@ export default function useCollection({ collection }: { collection?: NonNullable
     const { activeWorkspace, reloadActiveWorkspace } = workspaceState()
 
     const [open, setOpen] = useState(collection && collection.isOpen)
+
+    useEffect(() => {
+        collection && setOpen(collection.isOpen)
+    }, [collection])
+
     const handelSyncOpenToDb = async (isOpen: boolean) => {
         collection && await updateCollection(collection.id, { isOpen }, true)
+    }
+
+    const closeAll = () => {
+        startTransition(async () => {
+            activeWorkspace && await closeAllCollection(activeWorkspace.id, true)
+            await reloadActiveWorkspace()
+        })
     }
 
     useEffect(() => {
@@ -46,7 +59,7 @@ export default function useCollection({ collection }: { collection?: NonNullable
 
     const handleCreateDocument = (documentName: string, Next?: () => void) => {
 
-        if(!collection) return
+        if (!collection) return
         if (!documentName) {
             toast.error("Please enter a name for your document")
             return
@@ -70,11 +83,51 @@ export default function useCollection({ collection }: { collection?: NonNullable
         })
     }
 
+    const handleDeleteCollection = () => {
+        if (!collection) return
+        startTransition(async () => {
+            await deleteCollection(collection.id)
+            await reloadActiveWorkspace()
+        })
+    }
+
+    const handleRenameCollection = (newWorkspaceName: string, Next?: () => void) => {
+        if (!collection || !activeWorkspace) return
+
+        if (!newWorkspaceName) {
+            toast.error("Please enter a name for your workspace")
+            return
+        }
+
+        startTransition(async () => {
+
+            const existingNames = activeWorkspace.collection.filter((c) => c.id !== collection.id).map(item => item.name)
+            let name = newWorkspaceName
+            let count = 1
+
+            while (existingNames.includes(name)) {
+                name = `${newWorkspaceName} - ${count}`
+                count++
+            }
+
+            await updateCollection(collection.id, { name })
+            await reloadActiveWorkspace()
+            Next && Next()
+        })
+    }
+
+
+    const handleClone = () => toast.info("Not ready yet")
 
     return {
         handelCreateCollection,
         handleCreateDocument,
+        handleDeleteCollection,
+        handleRenameCollection,
+        handleClone,
+
         pending,
+        closeAll,
 
         open,
         setOpen

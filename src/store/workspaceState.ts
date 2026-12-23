@@ -3,6 +3,9 @@ import { getWorkspaceDetails, listWorkspace } from '@/functions/workspace'
 import { create } from 'zustand'
 
 export const workspaceState = create<{
+    searchText: string
+    setSearchText: (text: string) => void
+
     loadingWorkspace: boolean
     workspace: typeof space.$inferSelect[]
     reloadWorkspace: () => Promise<void>
@@ -34,17 +37,20 @@ export const workspaceState = create<{
     selectedWorkspaceId: null,
     setSelectedWorkspaceId: (id) => set({ selectedWorkspaceId: id }),
 
+    searchText: "",
+    setSearchText: (text) => set({ searchText: text }),
+
     activeWorkspace: null,
     setActiveWorkspace: async (workspaceId: number) => {
-        const workspace = await getWorkspaceDetails(workspaceId)
+        const workspace = await getWorkspaceDetails(workspaceId, get().searchText)
         if (workspace) {
             set({ activeWorkspace: workspace })
         }
     },
     reloadActiveWorkspace: async () => {
 
-        if(!get() || typeof get().selectedWorkspaceId !== "number") return
-        const workspace = await getWorkspaceDetails(get().selectedWorkspaceId as number)
+        if (!get() || typeof get().selectedWorkspaceId !== "number") return
+        const workspace = await getWorkspaceDetails(get().selectedWorkspaceId as number, get().searchText)
 
         if (workspace) {
             set({ activeWorkspace: workspace })

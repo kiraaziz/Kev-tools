@@ -1,5 +1,5 @@
 import { getWorkspaceDetails } from "@/functions/workspace"
-import { CheckIcon, ChevronRight, EllipsisVerticalIcon, FilePlusIcon, LoaderCircleIcon, PlusIcon, XIcon } from "@hugeicons/core-free-icons"
+import { CheckIcon, ChevronRight, Copy01Icon, Delete01Icon, EllipsisVerticalIcon, FilePlusIcon, InputCursorTextIcon, LoaderCircleIcon, PlusIcon, XIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "cn"
 import { Button } from "@/components/ui/button"
@@ -10,16 +10,41 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 
 import useCollection from "@/hooks/useCollection"
 import { useEffect, useState } from "react"
 import { Input } from "../ui/input"
+import DocumentRecord from "../Documents/DocumentRecord"
 
 export default function CollectionItem({ collection }: { collection: NonNullable<Awaited<ReturnType<typeof getWorkspaceDetails>>>["collection"][number] }) {
 
     const [newDocumentName, setNewDocumentName] = useState("Untitled")
     const [openCreateDocument, setOpenCreateDocument] = useState(false)
-    const { open, setOpen, handleCreateDocument, pending } = useCollection({ collection })
+
+    const [newName, setNewName] = useState(collection.name)
+    const [openRename, setOpenRename] = useState(false)
+    const [openDelete, setOpenDelete] = useState(false)
+
+    const {
+        open,
+        setOpen,
+        handleCreateDocument,
+        pending,
+
+        handleRenameCollection,
+        handleDeleteCollection,
+        handleClone
+    } = useCollection({ collection })
 
     useEffect(() => {
         setNewDocumentName("Untitled")
@@ -27,19 +52,33 @@ export default function CollectionItem({ collection }: { collection: NonNullable
 
     return (
         <div>
-            <div className="flex items-center justify-between gap-1 text-sm p-0.5 text-foreground/70">
+            <div className="flex px-2 items-center justify-between gap-1 text-sm p-0.5 text-foreground/70 group hover:bg-muted/40 ease-in-out duration-200">
                 <button onClick={() => setOpen(!open)}>
                     <HugeiconsIcon icon={ChevronRight} size={17} className={cn(!open ? "rotate-0" : "rotate-90", "transition-all ease-in-out duration-200")} />
                 </button>
-                <button onClick={()=>{
-
+                <button onClick={() => {
                     setOpen(true)
                 }} className=" flex flex-1 items-center justify-start">
-                    <p>{collection.name}</p>
+
+                    {openRename ?
+                        <form onSubmit={(e) => {
+                            e.preventDefault()
+                            handleRenameCollection(newName, () => setOpenRename(false))
+                        }}>
+                            <Input
+                                disabled={pending}
+                                value={newName}
+                                onChange={e => setNewName(e.target.value)}
+                                autoFocus
+                                className="border-none bg-transparent"
+                            />
+                        </form>
+                        : <p>{collection.name}</p>}
+
                 </button>
                 <DropdownMenu>
                     <DropdownMenuTrigger>
-                        <Button size="icon-xs" variant="ghost">
+                        <Button disabled={pending} size="icon-xs" variant="ghost" className="opacity-0 group-hover:opacity-100">
                             {pending ?
                                 <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />
                                 : <HugeiconsIcon icon={EllipsisVerticalIcon} />}
@@ -56,12 +95,30 @@ export default function CollectionItem({ collection }: { collection: NonNullable
                                     New document
                                 </p>
                             </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setOpenRename(true)}>
+                                <HugeiconsIcon icon={InputCursorTextIcon} />
+                                <p className="text-foreground/70">
+                                    Rename
+                                </p>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setOpenDelete(true)}>
+                                <HugeiconsIcon icon={Delete01Icon} />
+                                <p className="text-foreground/70">
+                                    Delete
+                                </p>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleClone()}>
+                                <HugeiconsIcon icon={Copy01Icon} />
+                                <p className="text-foreground/70">
+                                    Clone
+                                </p>
+                            </DropdownMenuItem>
                         </DropdownMenuGroup>
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
             <div className={cn("grid transition-[grid-template-rows] duration-200 ease-in-out", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")} >
-                <div className="overflow-hidden px-2 pb-2">
+                <div className="overflow-hidden pb-2">
                     {!pending && openCreateDocument &&
                         <div className="flex items-center justify-center mt-2">
                             <form onSubmit={(e) => {
@@ -85,22 +142,48 @@ export default function CollectionItem({ collection }: { collection: NonNullable
                             </Button>
                         </div>
                     }
-                    <div className="pl-3 border-l py-1 space-y-0.5">
+                    <div className="">
                         {(collection.document && collection.document.length > 0) ?
                             <>
                                 {collection.document.map((document) => (
-                                    <div className="text-sm text-foreground/60">
-                                        {document.name} 
+                                    <div className=" pl-4 group hover:bg-muted/40 ease-in-out duration-200">
+                                        <div className="pl-3 border-l">
+                                            <DocumentRecord document={document} />
+                                        </div>
                                     </div>
                                 ))}
                             </>
-                            : <button disabled={pending} onClick={() => handleCreateDocument("Untitled")} className="text-xs opacity-70 mt-1 hover:opacity-90 ease-in-out duration-200 text-primary gap-1 w-full flex items-center ">
-                                <HugeiconsIcon icon={PlusIcon} size={15} />
-                                New Document
-                            </button>}
+                            : <div className=" px-4 group hover:bg-muted/40 ease-in-out duration-200">
+                                <div className="pl-3 border-l py-1">
+                                    <button disabled={pending} onClick={() => handleCreateDocument("Untitled")} className="text-xs opacity-70 mt-1 hover:opacity-90 ease-in-out duration-200 text-primary gap-1 w-full flex items-center ">
+                                        <HugeiconsIcon icon={PlusIcon} size={15} />
+                                        New Document
+                                    </button>
+                                </div>
+                            </div>
+                        }
                     </div>
                 </div>
             </div>
+
+            <AlertDialog open={openDelete} onOpenChange={(e) => setOpenDelete(e)}>
+                <AlertDialogContent>
+                    <AlertDialogHeader>
+                        <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                            This action cannot be undone. This will permanently delete your collection
+                            from your machine.
+                        </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <AlertDialogAction onClick={() => {
+                            setOpenDelete(false)
+                            handleDeleteCollection()
+                        }}>Continue</AlertDialogAction>
+                    </AlertDialogFooter>
+                </AlertDialogContent>
+            </AlertDialog>
         </div>
     )
 }

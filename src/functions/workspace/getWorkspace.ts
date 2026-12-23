@@ -1,16 +1,29 @@
 import { db } from "@/database/provider"
 import { toast } from "sonner"
 
-export const getWorkspaceDetails = async (id: number) => {
+export const getWorkspaceDetails = async (id: number, searchText: string = "") => {
     try {
         return await db.query.space.findFirst({
             where: {
-                id: id
+                id: id,
             },
             with: {
                 collection: {
+                    where: {
+                        OR: [
+                            { name: { like: `%${searchText}%` } },
+                            {
+                                document: {
+                                    name: { like: `%${searchText}%` },
+                                }
+                            }
+                        ]
+                    },
                     with: {
                         document: {
+                            where: {
+                                name: { like: `%${searchText}%` },
+                            },
                             orderBy: {
                                 order: "desc"
                             }
