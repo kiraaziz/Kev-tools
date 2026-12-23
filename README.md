@@ -5,7 +5,7 @@
 - x dummy area
 - x empty workspace
 - x first time (first workspace ) ==> default collection and document ==> auto open
-- enhance popups, remane input ==> fix rename form
+- x enhance popups, remane input ==> fix rename form
 - add aniamtion (drop and drag to reorder)
 - enhnace ui
 - document basic selector

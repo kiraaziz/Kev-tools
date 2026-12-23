@@ -42,85 +42,105 @@ export default function DocumentRecord({ document }: { document: documentType })
   const { selectedDocument } = workspaceState()
   const { switchSelection } = useTabs()
 
-
   return (
-    <button onClick={() => {
+    <div onClick={() => {
       switchSelection(document.collectionId, document.id)
-    }} className={cn(selectedDocument === document.id ? "bg-muted/40 border-border" : "border-transparent", "border-y pl-4 group hover:bg-muted/40 ease-in-out duration-200 w-full")}>
+    }} className={cn(selectedDocument === document.id ? "bg-muted/40 border-border" : "border-transparent", "border-y pl-4 group hover:bg-muted/40 ease-in-out duration-200 w-full cursor-pointer")}>
       <div className="pl-3 border-l">
         <div className="flex px-2 items-center justify-between gap-1 text-sm p-0.5 text-foreground/60">
-          {openRename ?
-            <form
-              className="flex flex-1 items-center justify-start"
-              onSubmit={(e) => {
-                e.preventDefault()
-                handleRenameDocument(newName, () => setOpenRename(false))
-              }}>
-              <Input
-                disabled={pending}
-                value={newName}
-                onChange={e => setNewName(e.target.value)}
-                autoFocus
-                className="border-none bg-transparent"
-              />
-            </form>
-            : <button className="flex flex-1 items-center justify-start">
-              <p>
-                <span className="text-green-400  pr-2">GET</span>
-                {document.name}</p>
-            </button>}
-          <DropdownMenu>
-            <DropdownMenuTrigger>
-              <Button disabled={pending} size="icon-xs" variant="ghost" className="opacity-0 group-hover:opacity-100">
-                {pending ?
-                  <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />
-                  : <HugeiconsIcon icon={EllipsisVerticalIcon} />}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <DropdownMenuGroup>
-                <DropdownMenuItem onClick={() => setOpenRename(true)}>
-                  <HugeiconsIcon icon={InputCursorTextIcon} />
-                  <p className="text-foreground/70">
-                    Rename
-                  </p>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setOpenDelete(true)}>
-                  <HugeiconsIcon icon={Delete01Icon} />
-                  <p className="text-foreground/70">
-                    Delete
-                  </p>
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => handleClone()}>
-                  <HugeiconsIcon icon={Copy01Icon} />
-                  <p className="text-foreground/70">
-                    Clone
-                  </p>
-                </DropdownMenuItem>
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <button type="button" className="flex flex-1 items-center justify-start">
+            <p>
+              <span className="text-green-400 pr-2">GET</span>
+              {document.name}
+            </p>
+          </button>
+          <div onClick={e => e.stopPropagation()}>
+            <DropdownMenu>
+              <DropdownMenuTrigger>
+                <Button disabled={pending} size="icon-xs" variant="ghost" className="opacity-0 group-hover:opacity-100">
+                  {pending ?
+                    <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />
+                    : <HugeiconsIcon icon={EllipsisVerticalIcon} />}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onClick={() => {
+                    setNewName(document.name)
+                    setOpenRename(true)
+                  }}>
+                    <HugeiconsIcon icon={InputCursorTextIcon} />
+                    <p className="text-foreground/70">
+                      Rename
+                    </p>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setOpenDelete(true)}>
+                    <HugeiconsIcon icon={Delete01Icon} />
+                    <p className="text-foreground/70">
+                      Delete
+                    </p>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleClone()}>
+                    <HugeiconsIcon icon={Copy01Icon} />
+                    <p className="text-foreground/70">
+                      Clone
+                    </p>
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         </div>
 
-        <AlertDialog open={openDelete} onOpenChange={(e) => setOpenDelete(e)}>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-              <AlertDialogDescription>
-                This action cannot be undone. This will permanently delete your document
-                from your machine.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={() => {
-                setOpenDelete(false)
-                handleDeleteDocument()
-              }}>Continue</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <div onClick={e => e.stopPropagation()}>
+          <AlertDialog open={openRename} onOpenChange={setOpenRename}>
+            <AlertDialogContent>
+              <form
+                className="grid gap-4"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  handleRenameDocument(newName, () => setOpenRename(false))
+                }}>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Rename document</AlertDialogTitle>
+                </AlertDialogHeader>
+                <Input
+                  disabled={pending}
+                  value={newName}
+                  onChange={e => setNewName(e.target.value)}
+                  autoFocus
+                />
+                <AlertDialogFooter>
+                  <AlertDialogCancel type="button" disabled={pending}>Cancel</AlertDialogCancel>
+                  <Button type="submit" disabled={pending}>
+                    {pending && <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />}
+                    Save
+                  </Button>
+                </AlertDialogFooter>
+              </form>
+            </AlertDialogContent>
+          </AlertDialog>
+
+          <AlertDialog open={openDelete} onOpenChange={(e) => setOpenDelete(e)}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete your document
+                  from your machine.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction onClick={() => {
+                  setOpenDelete(false)
+                  handleDeleteDocument()
+                }}>Continue</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
       </div>
-    </button>
+    </div>
   )
 }

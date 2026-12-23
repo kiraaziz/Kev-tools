@@ -68,24 +68,9 @@ export default function CollectionItem({ collection }: { collection: collectionT
                 </button>
                 <button onClick={() => {
                     setOpen(true)
-                    switchSelection( collection.id, null)
-                }} className=" flex flex-1 items-center justify-start">
-
-                    {openRename ?
-                        <form onSubmit={(e) => {
-                            e.preventDefault()
-                            handleRenameCollection(newName, () => setOpenRename(false))
-                        }}>
-                            <Input
-                                disabled={pending}
-                                value={newName}
-                                onChange={e => setNewName(e.target.value)}
-                                autoFocus
-                            // className="border-none bg-transparent"
-                            />
-                        </form>
-                        : <p>{collection.name}</p>}
-
+                    switchSelection(collection.id, null)
+                }} className="flex flex-1 items-center justify-start">
+                    <p>{collection.name}</p>
                 </button>
                 <DropdownMenu>
                     <DropdownMenuTrigger>
@@ -106,7 +91,10 @@ export default function CollectionItem({ collection }: { collection: collectionT
                                     New document
                                 </p>
                             </DropdownMenuItem>
-                            <DropdownMenuItem onClick={() => setOpenRename(true)}>
+                            <DropdownMenuItem onClick={() => {
+                                setNewName(collection.name)
+                                setOpenRename(true)
+                            }}>
                                 <HugeiconsIcon icon={InputCursorTextIcon} />
                                 <p className="text-foreground/70">
                                     Rename
@@ -128,7 +116,7 @@ export default function CollectionItem({ collection }: { collection: collectionT
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
-            <div className={cn("grid transition-[grid-template-rows] duration-200 ease-in-out", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")} >
+            <div className={cn("grid transition-[grid-template-rows] duration-200 ease-in-out", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                 <div className="overflow-hidden pb-2">
                     {!pending && openCreateDocument &&
                         <div className="flex items-center justify-center mt-2">
@@ -143,9 +131,9 @@ export default function CollectionItem({ collection }: { collection: collectionT
                                     disabled={pending}
                                     onBlur={() => setOpenCreateDocument(false)}
                                     className="border-none bg-transparent mr-2"
-                                    placeholder="workspace name" />
+                                    placeholder="document name" />
                             </form>
-                            <Button onClick={() => handleCreateDocument(newDocumentName, () => setOpenCreateDocument(false))} size="icon-xs" variant="ghost">
+                            <Button onMouseDown={(e) => e.preventDefault()} onClick={() => handleCreateDocument(newDocumentName, () => setOpenCreateDocument(false))} size="icon-xs" variant="ghost">
                                 <HugeiconsIcon icon={CheckIcon} />
                             </Button>
                             <Button disabled={pending} onClick={() => setOpenCreateDocument(false)} size="icon-xs" variant="ghost">
@@ -157,12 +145,12 @@ export default function CollectionItem({ collection }: { collection: collectionT
                         {(collection.document && collection.document.length > 0) ?
                             <>
                                 {collection.document.map((document) => (
-                                    <DocumentRecord document={document} />
+                                    <DocumentRecord key={document.id} document={document} />
                                 ))}
                             </>
-                            : <div className=" px-4 group hover:bg-muted/40 ease-in-out duration-200">
+                            : <div className="px-4 group hover:bg-muted/40 ease-in-out duration-200">
                                 <div className="pl-3 border-l py-1">
-                                    <button disabled={pending} onClick={() => handleCreateDocument("Untitled")} className="text-xs opacity-70 mt-1 hover:opacity-90 ease-in-out duration-200 text-primary gap-1 w-full flex items-center ">
+                                    <button disabled={pending} onClick={() => handleCreateDocument("Untitled")} className="text-xs opacity-70 mt-1 hover:opacity-90 ease-in-out duration-200 text-primary gap-1 w-full flex items-center">
                                         <HugeiconsIcon icon={PlusIcon} size={15} />
                                         New Document
                                     </button>
@@ -172,6 +160,34 @@ export default function CollectionItem({ collection }: { collection: collectionT
                     </div>
                 </div>
             </div>
+
+            <AlertDialog open={openRename} onOpenChange={setOpenRename}>
+                <AlertDialogContent>
+                    <form
+                        className="grid gap-4"
+                        onSubmit={(e) => {
+                            e.preventDefault()
+                            handleRenameCollection(newName, () => setOpenRename(false))
+                        }}>
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>Rename collection</AlertDialogTitle>
+                        </AlertDialogHeader>
+                        <Input
+                            disabled={pending}
+                            value={newName}
+                            onChange={e => setNewName(e.target.value)}
+                            autoFocus
+                        />
+                        <AlertDialogFooter>
+                            <AlertDialogCancel type="button" disabled={pending}>Cancel</AlertDialogCancel>
+                            <Button type="submit" disabled={pending}>
+                                {pending && <HugeiconsIcon icon={LoaderCircleIcon} className="animate-spin" />}
+                                Save
+                            </Button>
+                        </AlertDialogFooter>
+                    </form>
+                </AlertDialogContent>
+            </AlertDialog>
 
             <AlertDialog open={openDelete} onOpenChange={(e) => setOpenDelete(e)}>
                 <AlertDialogContent>
