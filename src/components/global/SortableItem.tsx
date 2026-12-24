@@ -2,7 +2,7 @@ import { useSortable } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { workspaceState } from "@/store/workspaceState"
 
-export default function SortableItem({ id, type, children }: { id: number, type: "collection" | "document", children: React.ReactNode }) {
+export default function SortableItem({ id, type, children }: { id: number, type: "collection" | "document" | "tab", children: React.ReactNode }) {
 
     const { searchText } = workspaceState()
     const { setNodeRef, listeners, transform, transition, isDragging } = useSortable({
