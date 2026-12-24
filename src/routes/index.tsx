@@ -1,4 +1,5 @@
 import Loader from "@/components/global/Loader"
+import OpenDocument from "@/components/Playground/OpenDocument"
 import OpenTabs from "@/components/Playground/OpenTabs"
 import WorkspaceList from "@/components/Workspace/WorkspaceList"
 import { workspaceState } from "@/store/workspaceState"
@@ -23,7 +24,10 @@ function RouteComponent() {
 
     if (!selectedCollection && !selectedDocument) return <WorkspaceList />
 
-    return <>
+    return <div className=" h-full flex flex-col">
         <OpenTabs />
-    </>
+        <div className="flex-1 overflow-auto">
+            <OpenDocument />
+        </div>
+    </div>
 }

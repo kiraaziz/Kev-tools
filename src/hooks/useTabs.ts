@@ -34,7 +34,7 @@ export const useTabs = () => {
                     return
                 }
                 await createTab(collection, document)
-                await reloadActiveWorkspace()
+                // await reloadActiveWorkspace()
             }
         }
     }

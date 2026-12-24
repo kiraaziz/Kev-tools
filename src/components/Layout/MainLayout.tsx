@@ -21,7 +21,7 @@ export default function MainLayout({ children }: { children: ReactNode }) {
     return (
         <div className='h-svh w-svw flex flex-col'>
             <TopBar />
-            <div className='flex-1 w-full'>
+            <div className='flex-1 w-full overflow-hidden'>
                 <div className='h-full w-full'>
                     <ResizablePanelGroup orientation="horizontal">
                         <ResizablePanel
