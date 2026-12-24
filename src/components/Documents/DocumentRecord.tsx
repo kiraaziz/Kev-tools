@@ -25,6 +25,7 @@ import { documentType } from "@/types/document";
 import { workspaceState } from "@/store/workspaceState";
 import { cn } from "cn";
 import { useTabs } from "@/hooks/useTabs";
+import TabTitle from "../Playground/tabs/TabTitle";
 
 export default function DocumentRecord({ document }: { document: documentType }) {
 
@@ -50,10 +51,7 @@ export default function DocumentRecord({ document }: { document: documentType })
       <div className="pl-3 border-l">
         <div className="flex px-2 items-center justify-between gap-1 text-sm p-0.5 text-foreground/60">
           <button type="button" className="flex flex-1 items-center justify-start">
-            <p className="truncate">
-              <span className="text-green-400 pr-2">GET</span>
-              {document.name}
-            </p>
+            <TabTitle document={document} />
           </button>
           <div onClick={e => e.stopPropagation()}>
             <DropdownMenu>

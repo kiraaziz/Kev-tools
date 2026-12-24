@@ -8,6 +8,7 @@ import { LibrariesIcon } from "@hugeicons/core-free-icons"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { cn } from "cn"
 import { reorderTabs } from "@/functions/tabs/reorderTabs"
+import TabTitle from "./tabs/TabTitle"
 
 type TabItem = NonNullable<ReturnType<typeof workspaceState.getState>["activeWorkspace"]>["collection"][number]["openTabs"][number]
 
@@ -50,30 +51,28 @@ export default function OpenTabs() {
                 <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
                     <SortableContext items={tabs.map(t => `tab-${t.id}`)} strategy={horizontalListSortingStrategy}>
                         <div className="flex gap-2.5">
-                            {tabs.map((d) => (
-                                <SortableItem key={d.id} id={d.id} type="tab" className="flex">
+                            {tabs.map((tab) => (
+                                <SortableItem key={tab.id} id={tab.id} type="tab">
                                     <button
-                                        onClick={() => switchSelection(d.collectionId, d.documentId)}
-                                        className={cn(selectedDocument === d.documentId && "border-t border-x", "relative py-2 px-4 rounded-t-4xl")}
+                                        onClick={() => switchSelection(tab.collectionId, tab.documentId)}
+                                        className={cn(selectedDocument === tab.documentId && "border-t border-x", "relative py-2 px-4 rounded-t-4xl")}
                                     >
-                                        {selectedDocument === d.documentId && <div className="w-full bg-background z-10 translate-y-1 h-2 absolute left-0 bottom-0" />}
-                                        {selectedDocument === d.documentId && (
+                                        {selectedDocument === tab.documentId && <div className="w-full bg-background z-10 translate-y-1 h-2 absolute left-0 bottom-0" />}
+                                        {selectedDocument === tab.documentId && (
                                             <div className="w-4 h-4 bg-background z-10 absolute -left-2 -bottom-2">
                                                 <div className="h-full w-full relative overflow-hidden">
                                                     <div className="h-10 w-10 border-b border-r rounded-4xl -translate-y-8 -translate-x-8" />
                                                 </div>
                                             </div>
                                         )}
-                                        {selectedDocument === d.documentId && (
+                                        {selectedDocument === tab.documentId && (
                                             <div className="w-4 h-4 bg-background z-10 absolute -right-2 -bottom-2">
                                                 <div className="h-full w-full relative overflow-hidden">
                                                     <div className="h-10 w-10 border-b border-l rounded-4xl -translate-y-8 translate-x-2" />
                                                 </div>
                                             </div>
                                         )}
-                                        <p className="truncate">
-                                            {d.document?.name || "root"}
-                                        </p>
+                                        <TabTitle document={tab.document}/>
                                     </button>
                                 </SortableItem>
                             ))}
