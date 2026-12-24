@@ -28,6 +28,14 @@ export const getWorkspaceDetails = async (id: number, searchText: string = "") =
                                 order: "desc"
                             }
                         },
+                        openTabs: {
+                            with: {
+                                document: true
+                            },
+                            orderBy: {
+                                order: "desc"
+                            }
+                        },
                     },
                     orderBy: {
                         order: "desc"

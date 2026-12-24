@@ -48,12 +48,16 @@ export const workspaceState = create<{
 
     activeWorkspace: null,
     setActiveWorkspace: async (workspaceId: number) => {
+        set({ loadingWorkspace: true })
+
         const workspace = await getWorkspaceDetails(workspaceId, get().searchText)
         if (workspace) {
             set({ activeWorkspace: workspace })
         }
+        set({ loadingWorkspace: false })
     },
     reloadActiveWorkspace: async () => {
+        set({ loadingWorkspace: true })
 
         if (!get() || typeof get().selectedWorkspaceId !== "number") return
         const workspace = await getWorkspaceDetails(get().selectedWorkspaceId as number, get().searchText)
@@ -68,6 +72,7 @@ export const workspaceState = create<{
                 set({ selectedWorkspaceId: get().workspace[0].id })
             }
         }
+        set({ loadingWorkspace: false })
     },
 
     selectedCollection: null,

@@ -2,6 +2,10 @@
     - x save select status
 
 - tabs
+    - create tab
+    - close tab
+    - order tab
+    - default open 
 - x dummy area
 - x empty workspace
 - x first time (first workspace ) ==> default collection and document ==> auto open

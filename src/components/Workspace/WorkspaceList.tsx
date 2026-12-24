@@ -1,4 +1,3 @@
-import Loader from '@/components/global/Loader'
 import { Button } from '@/components/ui/button'
 import WorkspaceRecord from '@/components/Workspace/WorkspaceRecord'
 import useWorkspace from '@/hooks/useWorkspace'
@@ -10,11 +9,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 export default function WorkspaceList() {
 
   const { handleCreateWorkspace, pending } = useWorkspace({})
-  const { loadingWorkspace, workspace } = workspaceState()
-
-  if (loadingWorkspace) return <div className='flex items-center justify-center h-full w-full'>
-    <Loader />
-  </div>
+  const { workspace } = workspaceState()
 
   return <div>
     <div className='flex items-center justify-between p-3'>

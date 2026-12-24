@@ -43,9 +43,10 @@ export default function DocumentRecord({ document }: { document: documentType })
   const { switchSelection } = useTabs()
 
   return (
-    <div onClick={() => {
-      switchSelection(document.collectionId, document.id)
-    }} className={cn(selectedDocument === document.id ? "bg-muted/40 border-border" : "border-transparent", "border-y pl-4 group hover:bg-muted/40 ease-in-out duration-200 w-full cursor-pointer")}>
+    <div
+      onClick={() => {
+        switchSelection(document.collectionId, document.id)
+      }} className={cn(selectedDocument === document.id ? "bg-muted/40 border-border" : "border-transparent", "border-y pl-4 group hover:bg-muted/40 ease-in-out duration-200 w-full cursor-pointer")}>
       <div className="pl-3 border-l">
         <div className="flex px-2 items-center justify-between gap-1 text-sm p-0.5 text-foreground/60">
           <button type="button" className="flex flex-1 items-center justify-start">

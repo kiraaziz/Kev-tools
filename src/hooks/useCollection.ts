@@ -6,6 +6,7 @@ import { collectionType } from "@/types/collection"
 import { useEffect, useState, useTransition } from "react"
 import { toast } from "sonner"
 import { useTabs } from "./useTabs"
+import { createTab } from "@/functions/tabs/createTab"
 
 export default function useCollection({
     collection
@@ -42,6 +43,7 @@ export default function useCollection({
             }
 
             await createCollection(name, activeWorkspace.id)
+
             reloadActiveWorkspace()
             Next && Next()
         })

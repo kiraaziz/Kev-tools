@@ -5,10 +5,12 @@ import { toast } from "sonner"
 
 export const createCollection = async (name: string, spaceId: number) => {
     try {
-        await db
+        const [collectionRecord] = await db
             .insert(collection)
-            .values({ name, spaceId })
+            .values({ name, spaceId }).returning()
         toast.success("Collection created")
+
+        return collectionRecord
     } catch (error) {
         toast.error("Failed to create collection")
     }
